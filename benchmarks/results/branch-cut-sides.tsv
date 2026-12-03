@@ -1,0 +1,17 @@
+case	real coordinate	base of fractional power	pinned base value	side
+F249	0.31	b * cos(c + d * x)	-0.5263789647121345 - 0.0im	lower
+F249	0.71	b * cos(c + d * x)	-0.5988988960502832 - 0.0im	lower
+F268	0.31	cos(c + d * x)	-0.8772982745202242 - 0.0im	lower
+F268	0.71	cos(c + d * x)	-0.9981648267504721 - 0.0im	lower
+F276	0.31	cos(c + d * x)	-0.8772982745202242 - 0.0im	lower
+F276	0.71	cos(c + d * x)	-0.9981648267504721 - 0.0im	lower
+F282	0.31	cos(c + d * x)	-0.8772982745202242 - 0.0im	lower
+F282	0.71	cos(c + d * x)	-0.9981648267504721 - 0.0im	lower
+F335	0.31	e * cot(c + d * x)	-1.2795384464361408 - 0.0im	lower
+F335	0.71	e * cot(c + d * x)	-11.538413859865212 - 0.0im	lower
+F347	0.31	cos(c + d * x)	-0.8772982745202242 - 0.0im	lower
+F347	0.71	cos(c + d * x)	-0.9981648267504721 - 0.0im	lower
+F369	0.31	cos(c + d * x)	-0.8772982745202242 - 0.0im	lower
+F369	0.71	cos(c + d * x)	-0.9981648267504721 - 0.0im	lower
+F375	0.31	cos(c + d * x)	-0.8772982745202242 - 0.0im	lower
+F375	0.71	cos(c + d * x)	-0.9981648267504721 - 0.0im	lower

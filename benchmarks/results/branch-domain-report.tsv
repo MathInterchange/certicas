@@ -1,0 +1,175 @@
+case	reference limitation	diagnostic	scope	principal source comparison	directions
+F197	insufficient real reference points	mismatch	diagnostic unresolved premise primitive-chart	derivative agrees with principal source	2
+F197	insufficient real reference points	mismatch	diagnostic unresolved premise primitive-chart	derivative differs from principal source	3
+F197	insufficient real reference points	unstable	diagnostic unresolved premise primitive-chart	not compared	3
+F197	insufficient real reference points	agrees	diagnostic unresolved premise primitive-chart	not compared	2
+F209	reference excludes closed-form grading	agrees	on checked chart	not compared	10
+F219	reference excludes closed-form grading	agrees	on checked chart	not compared	10
+F248	insufficient real reference points	mismatch	diagnostic unresolved premise primitive-chart	derivative agrees with principal source	2
+F248	insufficient real reference points	mismatch	diagnostic unresolved premise primitive-chart	derivative differs from principal source	3
+F248	insufficient real reference points	unstable	diagnostic unresolved premise primitive-chart	not compared	1
+F248	insufficient real reference points	agrees	diagnostic unresolved premise primitive-chart	not compared	4
+F249	insufficient real reference points	mismatch	on checked chart	derivative agrees with principal source	2
+F249	insufficient real reference points	mismatch	diagnostic principal logarithm or power meets its cut	derivative differs from principal source	3
+F249	insufficient real reference points	unstable	diagnostic principal logarithm or power meets its cut	not compared	1
+F249	insufficient real reference points	agrees	diagnostic principal logarithm or power meets its cut	not compared	4
+F260	insufficient real reference points	mismatch	diagnostic unresolved premise primitive-chart	derivative differs from principal source	10
+F267	reference excludes closed-form grading	agrees	on checked chart	not compared	10
+F268	insufficient real reference points	mismatch	on checked chart	derivative agrees with principal source	2
+F268	insufficient real reference points	agrees	on checked chart	not compared	8
+F269	insufficient real reference points	agrees	on checked chart	not compared	10
+F270	insufficient real reference points	mismatch	diagnostic unresolved premise primitive-chart	derivative differs from principal source	10
+F276	insufficient real reference points	mismatch	on checked chart	derivative agrees with principal source	2
+F276	insufficient real reference points	agrees	on checked chart	not compared	8
+F282	insufficient real reference points	mismatch	on checked chart	derivative agrees with principal source	2
+F282	insufficient real reference points	agrees	on checked chart	not compared	8
+F283	insufficient real reference points	agrees	on checked chart	not compared	10
+F296	insufficient real reference points	agrees	on checked chart	not compared	10
+F297	insufficient real reference points	agrees	on checked chart	not compared	10
+F324	insufficient real reference points	mismatch	diagnostic unresolved premise primitive-chart	derivative agrees with principal source	2
+F324	insufficient real reference points	unstable	diagnostic unresolved premise primitive-chart	not compared	8
+F334	insufficient real reference points	agrees	on checked chart	not compared	9
+F334	insufficient real reference points	unavailable	on checked chart	not compared	1
+F335	insufficient real reference points	mismatch	on checked chart	derivative agrees with principal source	2
+F335	insufficient real reference points	agrees	on checked chart	not compared	8
+F344	insufficient real reference points	mismatch	diagnostic unresolved premise primitive-chart	derivative differs from principal source	10
+F346	insufficient real reference points	agrees	on checked chart	not compared	6
+F346	insufficient real reference points	unavailable	diagnostic Vertical path may meet a pole	not compared	4
+F347	insufficient real reference points	mismatch	on checked chart	derivative agrees with principal source	2
+F347	insufficient real reference points	agrees	on checked chart	not compared	4
+F347	insufficient real reference points	unavailable	diagnostic Vertical path may meet a pole	not compared	4
+F354	insufficient real reference points	agrees	on checked chart	not compared	10
+F355	reference excludes closed-form grading	agrees	on checked chart	not compared	10
+F357	reference excludes closed-form grading	agrees	on checked chart	not compared	10
+F362	insufficient real reference points	unavailable	on checked chart	not compared	5
+F362	insufficient real reference points	agrees	on checked chart	not compared	5
+F364	insufficient real reference points	agrees	on checked chart	not compared	10
+F365	insufficient real reference points	agrees	on checked chart	not compared	10
+F366	insufficient real reference points	agrees	on checked chart	not compared	10
+F367	insufficient real reference points	agrees	on checked chart	not compared	10
+F369	insufficient real reference points	mismatch	on checked chart	derivative agrees with principal source	2
+F369	insufficient real reference points	agrees	on checked chart	not compared	8
+F371	insufficient real reference points	agrees	on checked chart	not compared	10
+F373	insufficient real reference points	unavailable	on checked chart	not compared	10
+F375	insufficient real reference points	mismatch	on checked chart	derivative agrees with principal source	2
+F375	insufficient real reference points	agrees	on checked chart	not compared	8
+F408	reference excludes closed-form grading	agrees	on checked chart	not compared	10
+F414	insufficient real reference points	agrees	on checked chart	not compared	5
+F414	insufficient real reference points	mismatch	diagnostic unresolved premise primitive-chart	principal source unavailable	1
+F414	insufficient real reference points	unstable	diagnostic unresolved premise primitive-chart	not compared	3
+F414	insufficient real reference points	agrees	diagnostic unresolved premise primitive-chart	not compared	1
+F422	insufficient real reference points	agrees	on checked chart	not compared	9
+F422	insufficient real reference points	agrees	diagnostic unresolved premise primitive-chart	not compared	1
+F423	reference excludes closed-form grading	agrees	on checked chart	not compared	9
+F423	reference excludes closed-form grading	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+F425	reference excludes closed-form grading	agrees	on checked chart	not compared	9
+F425	reference excludes closed-form grading	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+F426	insufficient real reference points	agrees	on checked chart	not compared	9
+F426	insufficient real reference points	unavailable	diagnostic unresolved premise principal-inverse-chart	not compared	1
+F427	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	2
+F427	insufficient real reference points	agrees	on checked chart	not compared	8
+F428	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	2
+F428	insufficient real reference points	agrees	on checked chart	not compared	8
+F429	insufficient real reference points	agrees	diagnostic unresolved premise primitive-chart	not compared	4
+F429	insufficient real reference points	agrees	on checked chart	not compared	6
+F432	insufficient real reference points	agrees	on checked chart	not compared	9
+F432	insufficient real reference points	agrees	diagnostic unresolved premise primitive-chart	not compared	1
+F433	insufficient real reference points	agrees	on checked chart	not compared	9
+F433	insufficient real reference points	unavailable	diagnostic unresolved premise principal-inverse-chart	not compared	1
+F434	insufficient real reference points	agrees	on checked chart	not compared	9
+F434	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+F447	reference excludes closed-form grading	agrees	on checked chart	not compared	10
+F482	reference excludes closed-form grading	agrees	on checked chart	not compared	10
+F500	reference excludes closed-form grading	agrees	on checked chart	not compared	10
+F561	reference excludes closed-form grading	agrees	on checked chart	not compared	10
+F562	insufficient real reference points	agrees	diagnostic unresolved premise primitive-chart	not compared	1
+F562	insufficient real reference points	agrees	on checked chart	not compared	9
+F563	insufficient real reference points	agrees	diagnostic unresolved premise primitive-chart	not compared	1
+F563	insufficient real reference points	agrees	on checked chart	not compared	9
+F564	insufficient real reference points	agrees	diagnostic unresolved premise principal-inverse-chart	not compared	1
+F564	insufficient real reference points	agrees	on checked chart	not compared	9
+F566	insufficient real reference points	unavailable	diagnostic unresolved premise principal-inverse-chart	not compared	1
+F566	insufficient real reference points	agrees	on checked chart	not compared	9
+F567	insufficient real reference points	unavailable	diagnostic unresolved premise principal-inverse-chart	not compared	1
+F567	insufficient real reference points	agrees	on checked chart	not compared	9
+F568	insufficient real reference points	agrees	diagnostic unresolved premise principal-inverse-chart	not compared	1
+F568	insufficient real reference points	agrees	on checked chart	not compared	9
+F571	insufficient real reference points	agrees	on checked chart	not compared	9
+F571	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+F574	insufficient real reference points	agrees	on checked chart	not compared	9
+F574	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+F577	insufficient real reference points	agrees	on checked chart	not compared	9
+F577	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+F578	insufficient real reference points	agrees	on checked chart	not compared	9
+F578	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+F580	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	2
+F580	insufficient real reference points	agrees	on checked chart	not compared	8
+F581	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	2
+F581	insufficient real reference points	agrees	on checked chart	not compared	8
+F582	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	2
+F582	insufficient real reference points	agrees	on checked chart	not compared	8
+F613	insufficient real reference points	unavailable	on checked chart	not compared	10
+F615	insufficient real reference points	unavailable	on checked chart	not compared	10
+F618	insufficient real reference points	unavailable	on checked chart	not compared	10
+F623	insufficient real reference points	unavailable	on checked chart	not compared	10
+H274	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	2
+H274	insufficient real reference points	agrees	on checked chart	not compared	8
+H275	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	2
+H275	insufficient real reference points	agrees	on checked chart	not compared	8
+H276	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	2
+H276	insufficient real reference points	agrees	on checked chart	not compared	8
+H277	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	2
+H277	insufficient real reference points	agrees	on checked chart	not compared	8
+H345	insufficient real reference points	agrees	on checked chart	not compared	9
+H345	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+H346	insufficient real reference points	agrees	on checked chart	not compared	9
+H346	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+H347	insufficient real reference points	agrees	on checked chart	not compared	9
+H347	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+H349	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	2
+H349	insufficient real reference points	agrees	on checked chart	not compared	8
+H350	insufficient real reference points	agrees	on checked chart	not compared	9
+H350	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+H352	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	2
+H352	insufficient real reference points	agrees	on checked chart	not compared	8
+H355	insufficient real reference points	agrees	on checked chart	not compared	9
+H355	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+H356	insufficient real reference points	agrees	on checked chart	not compared	9
+H356	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+H358	insufficient real reference points	agrees	on checked chart	not compared	9
+H358	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+H359	insufficient real reference points	agrees	on checked chart	not compared	9
+H359	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+H363	insufficient real reference points	agrees	on checked chart	not compared	9
+H363	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+H370	insufficient real reference points	agrees	on checked chart	not compared	9
+H370	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+H398	insufficient real reference points	agrees	on checked chart	not compared	9
+H398	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+H399	insufficient real reference points	agrees	on checked chart	not compared	9
+H399	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+H400	insufficient real reference points	agrees	on checked chart	not compared	9
+H400	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+H401	insufficient real reference points	agrees	on checked chart	not compared	9
+H401	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+H430	insufficient real reference points	agrees	on checked chart	not compared	9
+H430	insufficient real reference points	agrees	diagnostic unresolved premise primitive-chart	not compared	1
+H431	insufficient real reference points	agrees	on checked chart	not compared	9
+H431	insufficient real reference points	agrees	diagnostic unresolved premise primitive-chart	not compared	1
+H433	insufficient real reference points	agrees	diagnostic unresolved premise primitive-chart	not compared	1
+H433	insufficient real reference points	agrees	on checked chart	not compared	9
+H434	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	2
+H434	insufficient real reference points	agrees	on checked chart	not compared	8
+H435	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	2
+H435	insufficient real reference points	agrees	on checked chart	not compared	8
+H451	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	2
+H451	insufficient real reference points	agrees	on checked chart	not compared	8
+H498	insufficient real reference points	agrees	on checked chart	not compared	9
+H498	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+H500	insufficient real reference points	agrees	diagnostic unresolved premise principal-inverse-chart	not compared	1
+H500	insufficient real reference points	agrees	on checked chart	not compared	9
+H502	insufficient real reference points	agrees	on checked chart	not compared	9
+H502	insufficient real reference points	mismatch	diagnostic unresolved premise principal-inverse-chart	derivative agrees with principal source	1
+H504	insufficient real reference points	agrees	diagnostic unresolved premise principal-inverse-chart	not compared	1
+H504	insufficient real reference points	agrees	on checked chart	not compared	9
+H587	insufficient real reference points	agrees	on checked chart	not compared	10

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Factor an integer</title>
+  <style>
+    html {
+      font:
+        1rem/1.6 "Inter",
+        system-ui,
+        sans-serif;
+      color: #162933;
+      background: #f5f6f3;
+    }
+    main {
+      max-width: 44rem;
+      margin: 10vh auto;
+      padding: 1.8rem;
+      background: white;
+      border: 1px solid #d0d9d4;
+      border-radius: 0.6rem;
+    }
+    h1 {
+      font-size: 1.65rem;
+      margin: 0 0 1rem;
+    }
+    label {
+      display: block;
+      font-weight: 550;
+    }
+    input[type="text"] {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 0.6rem;
+      font: 1rem monospace;
+    }
+    .option {
+      margin: 1rem 0;
+    }
+    button {
+      font: inherit;
+      padding: 0.35rem 1rem;
+    }
+    .start {
+      color: white;
+      background: #15584f;
+      border: 1px solid #15584f;
+    }
+    output {
+      display: block;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-top: 1.25rem;
+    }
+  </style>
+  <main>
+    <h1>Factor an integer</h1>
+    <form id="form">
+      <label for="n">Positive integer</label>
+      <input
+        id="n"
+        type="text"
+        inputmode="numeric"
+        required
+        pattern="[1-9][0-9]*"
+        value="210000000024964400000672351479"
+      />
+      <label class="option"
+        ><input type="checkbox" id="gpu" /> Use WebGPU for the sieve</label
+      >
+      <button class="start" id="start">Factor</button>
+      <button type="button" id="stop" disabled>Stop</button>
+    </form>
+    <output id="result" aria-live="polite"></output>
+  </main>
+  <script type="module">
+    const form = document.querySelector("#form"),
+      start = document.querySelector("#start"),
+      stop = document.querySelector("#stop"),
+      result = document.querySelector("#result");
+    let worker;
+    function finish(text) {
+      worker?.terminate();
+      worker = undefined;
+      start.disabled = false;
+      stop.disabled = true;
+      result.textContent = text;
+    }
+    stop.onclick = () => finish("Calculation stopped.");
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const n = document.querySelector("#n").value,
+        gpu = document.querySelector("#gpu").checked;
+      start.disabled = true;
+      stop.disabled = false;
+      result.textContent = "Factoring…";
+      worker = new Worker("./browser-worker.mjs", { type: "module" });
+      worker.onerror = (e) => finish(e.message);
+      worker.onmessage = ({ data }) => {
+        if (data.error) return finish(data.error);
+        if (!data.available)
+          return finish(
+            "WebGPU is unavailable. Clear the WebGPU checkbox to use the CPU.",
+          );
+        const { factors, unresolved } = data.result;
+        const terms = factors.map(
+          ({ p, exponent, primality }) =>
+            p.toString() +
+            (exponent === 1 ? "" : "^" + exponent) +
+            (primality === "probable" ? " (probable prime)" : ""),
+        );
+        terms.push(...unresolved.map((p) => p + " (unresolved cofactor)"));
+        let backend = "CPU";
+        if (gpu)
+          backend = data.checked
+            ? "WebGPU " +
+              [data.info.vendor, data.info.architecture]
+                .filter(Boolean)
+                .join(" ")
+            : "CPU (sieve unused)";
+        finish(
+          n +
+            " = " +
+            (terms.join(" × ") || "1") +
+            "\n" +
+            backend +
+            " · " +
+            (data.ms / 1000).toFixed(2) +
+            " s",
+        );
+      };
+      worker.postMessage({ n, gpu, full: true });
+    };
+  </script>
+</html>

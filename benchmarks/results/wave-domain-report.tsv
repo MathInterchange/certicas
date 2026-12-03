@@ -1,0 +1,122 @@
+case	group	real points grouped by component (approximate anchor)	complex stencil	benchmark	mathematical assessment	graded domain	disposition
+F209	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0.765084231	none	unverified	proven	no passing grade	reference excludes closed-form grading
+F220	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71 @ -0.66291243; 0.83 @ 1.47908256	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F226	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 0.669843328	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+F227	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 0.669843328	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+F228	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 0.669843328	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+F268	Algebraic radical in a wave expression	none	0.57 + 0.125im: covered	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F269	Algebraic radical in a wave expression	none	0.57 + 0.125im: covered	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F271	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+F272	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57 @ 0.669843328	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+F273	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57 @ -0.538461538	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+F274	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+F275	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+F276	Algebraic radical in a wave expression	none	0.57 + 0.125im: covered	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F279	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 0.765084231	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+F280	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71 @ -2.09090909; 0.83 @ 3.62107755	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+F282	Algebraic radical in a wave expression	none	0.57 + 0.125im: covered	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F283	Algebraic radical in a wave expression	none	0.57 + 0.125im: covered	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F317	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+F318	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57 @ 0.0656908949; 0.71,0.83 @ 1.27399576	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F319	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57 @ -1.57142857; 0.71,0.83 @ 2.91656093	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+F321	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57 @ -0.449431195; 0.71,0.83 @ 1.79456356	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F335	Algebraic radical in a wave expression	0.83 @ 1.47908256	none	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F337	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 0.785398163	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F338	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71 @ -0.66291243; 0.83 @ 2.19308089	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F339	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 1.57079633	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F340	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57 @ -0.449431195; 0.71,0.83 @ 1.79456356	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F341	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57 @ -0.449431195; 0.71,0.83 @ 1.79456356	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F342	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 0.672566181	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F346	Algebraic radical in a wave expression	none	none	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F347	Algebraic radical in a wave expression	none	none	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F348	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 0.765084231	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F351	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71 @ 0.0510859002	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F354	Algebraic radical in a wave expression	none	none	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F355	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57 @ -0.538461538	none	unverified	proven	no passing grade	reference excludes closed-form grading
+F357	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57 @ -0.538461538; 0.71,0.83 @ 1.8781482	none	unverified	proven	no passing grade	reference excludes closed-form grading
+F361	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57 @ 0.0656908949	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F362	Algebraic radical in a wave expression	none	none	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F363	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57 @ -0.538461538	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F364	Algebraic radical in a wave expression	0.71,0.83 @ 1.8781482	none	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F365	Algebraic radical in a wave expression	0.71,0.83 @ 1.27399576	none	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F366	Algebraic radical in a wave expression	none	none	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F367	Algebraic radical in a wave expression	none	none	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F369	Algebraic radical in a wave expression	none	none	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F371	Algebraic radical in a wave expression	none	none	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F373	Algebraic radical in a wave expression	none	none	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F375	Algebraic radical in a wave expression	none	none	unverified	proven	no passing grade	fewer than four real stencils of the reference integrand
+F377	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57 @ 0.0656908949; 0.71,0.83 @ 1.27399576	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F378	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57 @ 0.0656908949; 0.71,0.83 @ 1.27399576	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F382	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 1.57079633	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F383	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71 @ -0.66291243	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F398	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71 @ -0.66291243; 0.83 @ 2.19308089	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F399	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 1.57079633	none	verified_numeric	proven	covered	component primitive passes all required stencils
+F408	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 1.09365748	none	unverified	proven	no passing grade	reference excludes closed-form grading
+H39	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H101	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H102	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H103	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H104	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H107	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71 @ 0.407711662; 0.83 @ 0.856510613	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H108	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71 @ 0.407711662; 0.83 @ 0.856510613	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H109	External algebraic weight of symbolic degree	0.21,0.31,0.43 @ 0.183312187; 0.57,0.71 @ 0.632111137; 0.83 @ 1.08091009	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H110	External algebraic weight of symbolic degree	0.21,0.31 @ 0.183312187; 0.43 @ 0.459835066; 0.57,0.71 @ 0.632111137; 0.83 @ 0.804387208	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H111	External algebraic weight of symbolic degree	0.21,0.31,0.43 @ 0.183312187; 0.57,0.71 @ 0.632111137; 0.83 @ 1.08091009	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H112	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71 @ 0.407711662; 0.83 @ 0.856510613	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H113	External algebraic weight of symbolic degree	0.21,0.31,0.43 @ 0.183312187; 0.57,0.71 @ 0.632111137; 0.83 @ 1.08091009	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H114	External algebraic weight of symbolic degree	0.21,0.31 @ 0.24338852; 0.43,0.57,0.71 @ 0.572034804; 0.83 @ 0.796434279	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H115	External algebraic weight of symbolic degree	0.21,0.31 @ 0.183312187; 0.43 @ 0.459835066; 0.57,0.71 @ 0.632111137; 0.83 @ 0.804387208	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H134	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H187	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71 @ 0.407711662; 0.83 @ 0.856510613	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H188	External algebraic weight of symbolic degree	0.21,0.31,0.43 @ 0.183312187; 0.57,0.71 @ 0.632111137; 0.83 @ 1.08091009	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H189	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71 @ 0.407711662; 0.83 @ 0.856510613	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H190	External algebraic weight of symbolic degree	0.21,0.31,0.43 @ 0.183312187; 0.57,0.71 @ 0.632111137; 0.83 @ 1.08091009	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H191	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H192	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H193	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H194	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H199	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71 @ 0.407711662; 0.83 @ 0.856510613	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H200	External algebraic weight of symbolic degree	0.21,0.31,0.43 @ 0.183312187; 0.57,0.71 @ 0.632111137; 0.83 @ 1.08091009	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H202	External algebraic weight of symbolic degree	0.21,0.31 @ 0.183312187; 0.43 @ 0.459835066; 0.57,0.71 @ 0.632111137; 0.83 @ 0.804387208	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H203	External algebraic weight of symbolic degree	0.21,0.31 @ 0.24338852; 0.43,0.57,0.71 @ 0.572034804; 0.83 @ 0.796434279	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H204	External algebraic weight of symbolic degree	0.21,0.31 @ 0.183312187; 0.43 @ 0.459835066; 0.57,0.71 @ 0.632111137; 0.83 @ 0.804387208	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H270	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0.380530885	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H271	External algebraic weight of symbolic degree	0.21,0.31 @ 0.24338852; 0.43,0.57,0.71 @ 0.572034804; 0.83 @ 0.796434279	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H272	External algebraic weight of symbolic degree	0.21,0.31 @ 0.183312187; 0.43 @ 0.459835066; 0.57,0.71 @ 0.632111137; 0.83 @ 0.804387208	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H273	External algebraic weight of symbolic degree	0.21,0.31 @ 0.183312187; 0.43 @ 0.459835066; 0.57,0.71 @ 0.632111137; 0.83 @ 0.804387208	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H375	External algebraic weight of symbolic degree	0.21,0.31 @ 0.183312187; 0.43,0.57,0.71,0.83 @ 0.632111137	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H376	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57 @ 0.407711662; 0.71,0.83 @ 0.856510613	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H377	External algebraic weight of symbolic degree	0.21,0.31 @ 0.183312187; 0.43,0.57,0.71,0.83 @ 0.632111137	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H378	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57 @ 0.407711662; 0.71,0.83 @ 0.856510613	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H379	External algebraic weight of symbolic degree	0.21,0.31 @ -0.143067891; 0.43,0.57,0.71,0.83 @ 0.90412966	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H380	External algebraic weight of symbolic degree	0.21,0.31,0.43 @ 0.347635328; 0.57 @ 0.572034804; 0.71 @ 0.692187471; 0.83 @ 0.916586946	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H381	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57 @ 0.407711662; 0.71 @ 0.684234541; 0.83 @ 0.856510613	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H382	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57 @ 0.407711662; 0.71 @ 0.684234541; 0.83 @ 0.856510613	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H383	External algebraic weight of symbolic degree	0.21,0.31,0.43 @ 0.347635328; 0.57 @ 0.572034804; 0.71 @ 0.692187471; 0.83 @ 0.916586946	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H384	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57 @ 0.407711662; 0.71 @ 0.684234541; 0.83 @ 0.856510613	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H385	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57 @ 0.407711662; 0.71 @ 0.684234541; 0.83 @ 0.856510613	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H409	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ -0.716814693	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H410	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ -0.716814693	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H411	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0.853981634	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H412	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0.853981634	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H413	External algebraic weight of symbolic degree	0.21,0.31 @ 0.24338852; 0.43,0.57,0.71 @ 0.572034804; 0.83 @ 0.796434279	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H414	External algebraic weight of symbolic degree	0.21,0.31,0.43 @ 0.347635328; 0.57 @ 0.572034804; 0.71 @ 0.692187471; 0.83 @ 0.916586946	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H417	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0.380530885	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H418	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0.380530885	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H419	External algebraic weight of symbolic degree	0.21,0.31 @ -0.143067891; 0.43,0.57,0.71,0.83 @ 0.90412966	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H420	External algebraic weight of symbolic degree	0.21,0.31 @ -0.143067891; 0.43,0.57,0.71,0.83 @ 0.90412966	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H448	External algebraic weight of symbolic degree	0.21,0.31 @ -0.143067891; 0.43,0.57,0.71,0.83 @ 0.90412966	none	verified_numeric	proven	covered	component primitive passes all required stencils
+H449	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0.380530885	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H561	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H565	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H570	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57 @ -0.366882481; 0.71,0.83 @ 0.841422386	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H575	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H592	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57 @ -0.366882481	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H595	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H598	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H600	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57,0.71,0.83 @ 0.285398163	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H605	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57 @ -0.538461538	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H609	External algebraic weight of symbolic degree	0.21,0.31,0.43,0.57 @ -0.538461538	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H612	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H633	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57,0.71,0.83 @ 0	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils
+H638	Algebraic radical in a wave expression	0.21,0.31,0.43,0.57 @ -0.407964379	0.57 + 0.125im: covered	verified_numeric	proven	covered	component primitive passes all required stencils

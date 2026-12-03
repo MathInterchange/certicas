@@ -1,0 +1,15 @@
+{
+  "name": "polynomial-factorization-experiment",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test.mjs extension.test.mjs",
+    "factor": "node cli.mjs"
+  },
+  "dependencies": {
+    "@cortex-js/compute-engine": "0.169.2"
+  }
+}

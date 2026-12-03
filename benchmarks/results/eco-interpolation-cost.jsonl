@@ -1,0 +1,2 @@
+{"case":"G36","method":"grevlex interpolation in the reciprocal-factor algebra","prime":1000004539,"dimension":512,"termBudget":24000000,"stop":"prime-field term-operation budget exhausted","columns":399,"degree":4,"charged":24000000,"elapsedMs":974}
+{"case":"G37","method":"grevlex interpolation in the reciprocal-factor algebra","prime":1000025843,"dimension":1024,"termBudget":24000000,"stop":"prime-field term-operation budget exhausted","columns":274,"degree":4,"charged":24000000,"elapsedMs":916}

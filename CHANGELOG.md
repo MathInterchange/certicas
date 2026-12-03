@@ -1,0 +1,48 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project follows [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- Supplementary numerical and exact checks for every certified answer without a benchmark verdict, with domain and step-size diagnostics.
+- A replayable rational certificate for the 512-dimensional Eco11 quotient after eliminating the scale, a rational length-32 summand of Katsura10, and bounded block-merge and cyclic symmetry trials.
+- Final bounded Gröbner trials with a replayable rational CRT separator for G35, 130 independently checked target-order relations through degree four for G36, and a measured degree-seven continuation for G37. [Per-system results](benchmarks/README.md#final-disposition-of-the-seven-gröbner-systems)
+
+## [0.2.0] - 2026-12-03
+
+[Release summary (French)](docs/release-0.2.0.fr.md)
+
+### Added
+
+- Certified graded reverse lexicographic bases for square prime-field systems with a finite leading-form quotient. The kernel now solves Katsura8 over the benchmark prime (G8).
+- Hilbert-function guidance for dense finite-field systems, including a certified 272-row basis of Katsura9 (G10).
+- Rational reconstruction with exact fraction-free membership checks for Katsura8 over ℚ (G7).
+- Rational Katsura9 (G9) now has an exact 272-row membership certificate under the existing 2,048-bit coefficient limit.
+
+## [0.1.0] - 2026-12-03
+
+[Release summary (French)](docs/release-0.1.0.fr.md)
+
+### Changed
+
+- Browser `evaluate` resolves to a result and trace or a structured error. The optional time and memory limits apply to an isolated execution per request.
+
+### Added
+
+- Offline ES2022 entry points for the browser and module Workers, with TypeScript declarations, claim-bound step traces, request limits and structured errors.
+- Exact change-of-order certificates for finite rational quotients and reciprocal-factor interpolation for Eco10 over the rationals and its declared prime field.
+- Per-family acceptance results, independent domain audits, OSR conformance replay and SHA-256 checksums for the reproducible distribution.
+
+- Checked logarithmic, elliptic and Fresnel-product reductions and separate non-elementarity assessments.
+
+- Exact directional derivatives at safe-integer points and directions for
+  real maps, including rectangular Jacobians.
+- Checking learner-submitted differentiation steps, with the path to the first
+  refuted or unresolved prerequisite.
+- Step-by-step differentiation traces and a terminal command for the guided
+  differentiation prototype.

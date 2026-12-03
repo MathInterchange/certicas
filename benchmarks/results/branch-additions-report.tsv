@@ -1,0 +1,13 @@
+case	reference limitation	diagnostic	scope	principal source comparison	directions
+F201	insufficient real reference points	agrees	on checked chart	not compared	10
+F278	insufficient real reference points	mismatch	on checked chart	derivative agrees with principal source	2
+F278	insufficient real reference points	agrees	on checked chart	not compared	8
+F301	reference excludes closed-form grading	agrees	on checked chart	not compared	10
+F368	insufficient real reference points	agrees	on checked chart	not compared	10
+F510	reference excludes closed-form grading	agrees	on checked chart	not compared	10
+F517	reference excludes closed-form grading	agrees	on checked chart	not compared	10
+F519	reference excludes closed-form grading	agrees	on checked chart	not compared	10
+F525	insufficient real reference points	agrees	on checked chart	not compared	10
+F548	insufficient real reference points	agrees	on checked chart	not compared	10
+H632	insufficient real reference points	mismatch	on checked chart	derivative agrees with principal source	2
+H632	insufficient real reference points	agrees	on checked chart	not compared	8

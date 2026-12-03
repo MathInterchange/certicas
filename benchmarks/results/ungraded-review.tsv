@@ -1,0 +1,35 @@
+case	stratum	cohort_size	points	supplementary_result
+F325	circular	12	-0.53125,0.53125	Agrees,Agrees
+F307	circular	12	-0.53125,0.53125	Agrees,Agrees
+F591	circular	12	-0.53125,0.53125	Agrees,Agrees
+F67	elliptic	2	-0.53125,0.53125	Agrees,Agrees
+F400	elliptic	2	-1.96875,-2.03125	Agrees,Agrees
+F168	exp or log	20	-0.53125,0.53125	Agrees,Agrees
+F194	exp or log	20	2.03125,1.96875	Agrees,Agrees
+F632	exp or log	20	0.15625,0.09375	Agrees,Agrees
+F607	function jets	2	-0.53125,0.53125	Agrees,Agrees
+F609	function jets	2	-0.53125,0.53125	Agrees,Agrees
+F522	hyperbolic	9	-0.53125,0.53125	Agrees,Agrees
+F551	hyperbolic	9	-0.53125,0.53125	Agrees,Agrees
+H509	hyperbolic	9	1.03125,0.96875	Agrees,Agrees
+F260	hypergeometric	12	-0.46875,-0.53125	Agrees,Agrees
+H387	hypergeometric	12	0.53125,0.46875	Agrees,Agrees
+F334	hypergeometric	12	-1.03125,1.03125	Agrees,Agrees
+F584	inverse functions	30	-0.46875,-0.53125	Agrees,Agrees
+F452	inverse functions	30	-0.53125,0.53125	Agrees,Agrees
+F588	inverse functions	30	-0.53125,0.53125	Agrees,Agrees
+F616	other	4	0.53125,0.46875	Agrees,Agrees
+F628	other	4	-0.53125,0.53125	Agrees,Agrees
+F611	other	4	-0.53125,0.53125	Agrees,Agrees
+D2	periodic equation	1	k=-19,37 (both families)	exact residues agree
+F623	piecewise	30	0.53125,0.46875	Agrees,Agrees
+F482	piecewise	30	-0.53125,0.53125	Agrees,Agrees
+F597	piecewise	30	0.15625,0.09375	Agrees,Agrees
+F629	powers and radicals	16	-0.53125,0.53125	Agrees,Agrees
+F636	powers and radicals	16	0.53125,0.46875	Agrees,Agrees
+F620	powers and radicals	16	0.53125,0.46875	Agrees,Agrees
+F517	transport	97	-0.53125,0.53125	Agrees,Agrees
+F209	transport	97	-0.53125,0.53125	Inconclusive at 2^-25 then Agrees at 2^-20,Agrees
+F362	transport	97	-0.53125,0.53125	Agrees,Agrees
+H401	transport	97	0.09375,-0.09375	Agrees,Agrees
+J4	univariate representation	1	all 3 roots on diagonal	exact eliminant and 5 coordinates agree

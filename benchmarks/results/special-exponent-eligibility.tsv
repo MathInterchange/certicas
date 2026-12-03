@@ -1,0 +1,42 @@
+case	group	usable_real_source_stencils	required	complex_probe	closed_form_grading	source_note
+F607	Special or unspecified functions	0	4	none	insufficient real stencils	unsupported function g
+F608	Special or unspecified functions	0	4	none	excluded	reference marks no closed form / unsupported function Derivative
+F609	Special or unspecified functions	0	4	none	insufficient real stencils	unsupported function g
+F610	Special or unspecified functions	6	4	none	excluded	reference marks no closed form
+F611	Special or unspecified functions	6	4	none	excluded	reference marks no closed form
+F612	Special or unspecified functions	6	4	none	excluded	reference marks no closed form
+F614	Special or unspecified functions	0	4	none	insufficient real stencils	FresnelC: not evaluated
+F616	Special or unspecified functions	0	4	none	insufficient real stencils	MethodError: no method matching expinti(::Int64, ::ComplexF64)
+F617	Special or unspecified functions	0	4	none	excluded	reference marks no closed form / MethodError: no method matching expinti(::ComplexF64, ::ComplexF64)
+F619	Special or unspecified functions	0	4	none	insufficient real stencils	MethodError: no method matching sinint(::ComplexF64)
+F620	Special or unspecified functions	0	4	none	insufficient real stencils	MethodError: no method matching cosint(::ComplexF64)
+F621	Special or unspecified functions	0	4	none	excluded	reference marks no closed form / MethodError: no method matching cosint(::ComplexF64)
+F622	Special or unspecified functions	0	4	none	insufficient real stencils	Shi: not evaluated
+F624	Special or unspecified functions	0	4	none	insufficient real stencils	Chi: not evaluated
+F625	Special or unspecified functions	6	4	none	eligible	
+F626	Special or unspecified functions	6	4	none	eligible	
+F627	Special or unspecified functions	6	4	none	eligible	
+F628	Special or unspecified functions	0	4	none	insufficient real stencils	MethodError: no method matching zeta(::Int64, ::Int64, ::ComplexF64)
+F629	Special or unspecified functions	0	4	none	excluded	reference marks no closed form / MethodError: no method matching zeta(::Int64, ::Int64, ::ComplexF64)
+F630	Special or unspecified functions	0	4	none	insufficient real stencils	MethodError: no method matching zeta(::Int64, ::ComplexF64, ::ComplexF64)
+F631	Special or unspecified functions	0	4	none	insufficient real stencils	polylog: not evaluated
+F632	Special or unspecified functions	0	4	none	insufficient real stencils	polylog: not evaluated
+F633	Special or unspecified functions	0	4	none	insufficient real stencils	polylog: not evaluated
+F634	Special or unspecified functions	0	4	none	insufficient real stencils	LambertW: not evaluated
+F635	Special or unspecified functions	0	4	none	insufficient real stencils	LambertW: not evaluated
+F636	Special or unspecified functions	0	4	none	insufficient real stencils	LambertW: not evaluated
+F160	Variable exponent	6	4	0.57 + 0.125im	eligible	
+F161	Variable exponent	6	4	0.57 + 0.125im	eligible	
+F164	Variable exponent	6	4	0.57 + 0.125im	eligible	
+F166	Variable exponent	6	4	0.57 + 0.125im	excluded	reference marks no closed form
+H81	Variable exponent	6	4	0.57 + 0.125im	eligible	
+H82	Variable exponent	6	4	0.57 + 0.125im	eligible	
+H128	Variable exponent	6	4	0.57 + 0.125im	eligible	
+H129	Variable exponent	6	4	0.57 + 0.125im	eligible	
+H130	Variable exponent	6	4	0.57 + 0.125im	eligible	
+H161	Variable exponent	6	4	0.57 + 0.125im	eligible	
+H162	Variable exponent	6	4	0.57 + 0.125im	eligible	
+H217	Variable exponent	6	4	0.57 + 0.125im	eligible	
+H256	Variable exponent	6	4	0.57 + 0.125im	eligible	
+H257	Variable exponent	6	4	0.57 + 0.125im	eligible	
+H258	Variable exponent	6	4	0.57 + 0.125im	eligible	

@@ -1,0 +1,237 @@
+case	stratum	cohort_size	points	supplementary_result
+F517	transport	97	-0.53125,0.53125	Agrees,Agrees
+F568	transport	97	0.53125,0.46875	Agrees,Agrees
+F571	transport	97	-0.15625,0.15625	Agrees,Agrees
+F469	transport	97	-0.53125,0.53125	Agrees,Agrees
+F434	transport	97	-0.15625,0.15625	Agrees,Agrees
+F301	transport	97	-0.53125,0.53125	Agrees,Agrees
+F564	transport	97	0.53125,0.46875	Agrees,Agrees
+H345	transport	97	-0.15625,0.15625	Agrees,Agrees
+H355	transport	97	-0.15625,0.15625	Agrees,Agrees
+F470	transport	97	-0.53125,0.53125	Agrees,Agrees
+F283	transport	97	-0.53125,0.53125	Agrees,Agrees
+F463	transport	97	-0.53125,0.53125	Agrees,Agrees
+H398	transport	97	-0.15625,0.15625	Agrees,Agrees
+H399	transport	97	-0.15625,0.15625	Agrees,Agrees
+F582	transport	97	-1.96875,-2.03125	Agrees,Agrees
+H363	transport	97	-0.15625,0.15625	Agrees,Agrees
+H370	transport	97	-0.15625,0.15625	Agrees,Agrees
+F578	transport	97	-0.15625,0.15625	Agrees,Agrees
+F580	transport	97	-1.96875,-2.03125	Agrees,Agrees
+H451	transport	97	-0.15625,0.15625	Agrees,Agrees
+F425	transport	97	-0.15625,0.15625	Agrees,Agrees
+H349	transport	97	-0.15625,0.15625	Agrees,Agrees
+H352	transport	97	-0.15625,0.15625	Agrees,Agrees
+F548	transport	97	-1.03125,1.03125	Agrees,Agrees
+F525	transport	97	-0.53125,0.53125	Agrees,Agrees
+F357	transport	97	-0.53125,0.53125	Agrees,Agrees
+F427	transport	97	-1.96875,-2.03125	Agrees,Agrees
+F423	transport	97	-0.15625,0.15625	Agrees,Agrees
+F371	transport	97	1.96875,-1.96875	Agrees,Agrees
+F561	transport	97	-0.53125,0.53125	Agrees,Agrees
+F581	transport	97	-1.96875,-2.03125	Agrees,Agrees
+F577	transport	97	-0.15625,0.15625	Agrees,Agrees
+F428	transport	97	-1.96875,-2.03125	Agrees,Agrees
+H500	transport	97	0.53125,0.46875	Agrees,Agrees
+F433	transport	97	-0.15625,0.15625	Agrees,Agrees
+F408	transport	97	-0.53125,0.53125	Agrees,Agrees
+F368	transport	97	1.96875,-1.96875	Agrees,Agrees
+F201	transport	97	-2.03125,2.03125	Agrees,Agrees
+F541	transport	97	0.53125,0.46875	Agrees,Agrees
+F519	transport	97	-0.53125,0.53125	Agrees,Agrees
+F391	transport	97	0.53125,0.46875	Agrees,Agrees
+F542	transport	97	0.53125,0.46875	Agrees,Agrees
+F595	transport	97	0.15625,0.09375	Agrees,Agrees
+F278	transport	97	1.96875,-1.96875	Agrees,Agrees
+F596	transport	97	0.15625,0.09375	Agrees,Agrees
+F471	transport	97	-0.53125,0.53125	Agrees,Agrees
+H434	transport	97	-0.15625,0.15625	Agrees,Agrees
+F574	transport	97	-0.15625,0.15625	Agrees,Agrees
+F209	transport	97	-0.53125,0.53125	Inconclusive at 2^-25 then Agrees at 2^-20,Agrees
+F354	transport	97	1.96875,-1.96875	Agrees,Agrees
+H435	transport	97	-0.15625,0.15625	Agrees,Agrees
+F510	transport	97	-0.53125,0.53125	Agrees,Agrees
+F346	transport	97	1.96875,-1.96875	Agrees,Agrees
+F567	transport	97	-1.96875,-2.03125	Agrees,Agrees
+F347	transport	97	1.96875,-1.96875	Agrees,Agrees
+H498	transport	97	-0.15625,0.15625	Agrees,Agrees
+H504	transport	97	0.53125,0.46875	Agrees,Agrees
+H502	transport	97	-0.15625,0.15625	Agrees,Agrees
+F269	transport	97	1.96875,-1.96875	Agrees,Agrees
+F566	transport	97	0.53125,0.46875	Agrees,Agrees
+F215	transport	97	0.53125,0.46875	Agrees,Agrees
+H274	transport	97	-0.15625,0.15625	Agrees,Agrees
+F364	transport	97	-1.03125,1.03125	Agrees,Agrees
+F447	transport	97	-0.53125,0.53125	Agrees,Agrees
+H275	transport	97	-0.15625,0.15625	Agrees,Agrees
+H347	transport	97	1.96875,-1.96875	Agrees,Agrees
+H356	transport	97	1.96875,-1.96875	Agrees,Agrees
+H632	transport	97	1.96875,-1.96875	Agrees,Agrees
+F276	transport	97	1.96875,-1.96875	Agrees,Agrees
+F304	transport	97	0.53125,0.46875	Agrees,Agrees
+F360	transport	97	0.53125,0.46875	Agrees,Agrees
+H276	transport	97	-0.15625,0.15625	Agrees,Agrees
+H277	transport	97	-0.15625,0.15625	Agrees,Agrees
+F268	transport	97	1.96875,-1.96875	Agrees,Agrees
+F465	transport	97	-0.53125,0.53125	Agrees,Agrees
+F373	transport	97	1.96875,-1.96875	Agrees,Agrees
+F543	transport	97	0.53125,0.46875	Agrees,Agrees
+F426	transport	97	-0.15625,0.15625	Agrees,Agrees
+F529	transport	97	0.53125,0.46875	Agrees,Agrees
+F282	transport	97	1.96875,-1.96875	Agrees,Agrees
+F365	transport	97	-1.03125,1.03125	Agrees,Agrees
+H98	transport	97	3.03125,2.96875	Agrees,Agrees
+F335	transport	97	-1.03125,1.03125	Agrees,Agrees
+F367	transport	97	0.46875,-0.46875	Agrees,Agrees
+F369	transport	97	0.46875,-0.46875	Agrees,Agrees
+H346	transport	97	-0.15625,0.15625	Agrees,Agrees
+H358	transport	97	-0.15625,0.15625	Agrees,Agrees
+H350	transport	97	0.09375,-0.09375	Agrees,Agrees
+H359	transport	97	0.09375,-0.09375	Agrees,Agrees
+F306	transport	97	0.53125,0.46875	Agrees,Agrees
+F355	transport	97	-0.53125,0.53125	Agrees,Agrees
+F479	transport	97	0.53125,0.46875	Agrees,Agrees
+F375	transport	97	0.46875,-0.46875	Agrees,Agrees
+F366	transport	97	-0.53125,0.53125	Agrees,Agrees
+F362	transport	97	-0.53125,0.53125	Agrees,Agrees
+H400	transport	97	0.09375,-0.09375	Agrees,Agrees
+H401	transport	97	0.09375,-0.09375	Agrees,Agrees
+F325	circular	12	-0.53125,0.53125	Agrees,Agrees
+F401	circular	12	-0.46875,-0.53125	Agrees,Agrees
+F328	circular	12	-0.53125,0.53125	Agrees,Agrees
+F298	circular	12	-0.53125,0.53125	Agrees,Agrees
+F308	circular	12	-1.03125,1.03125	Agrees,Agrees
+F295	circular	12	-0.53125,0.53125	Inconclusive at 2^-25 then Inconclusive at 2^-20 then Agrees at a=1.7,Inconclusive at 2^-25 then Inconclusive at 2^-20 then Agrees at a=1.7
+F307	circular	12	-0.53125,0.53125	Agrees,Agrees
+F310	circular	12	-0.53125,0.53125	Inconclusive at 2^-25 then Inconclusive at 2^-20 then Agrees at a=1.7,Inconclusive at 2^-25 then Inconclusive at 2^-20 then Agrees at a=1.7
+F311	circular	12	-0.53125,0.53125	Agrees,Agrees
+F619	circular	12	0.53125,0.46875	Agrees,Agrees
+F614	circular	12	-0.53125,0.53125	Agrees,Agrees
+F591	circular	12	-0.53125,0.53125	Agrees,Agrees
+F67	elliptic	2	-0.53125,0.53125	Agrees,Agrees
+F400	elliptic	2	-1.96875,-2.03125	Agrees,Agrees
+F168	exp or log	20	-0.53125,0.53125	Agrees,Agrees
+F163	exp or log	20	0.53125,0.46875	Agrees,Agrees
+F165	exp or log	20	-0.53125,0.53125	Agrees,Agrees
+F162	exp or log	20	1.03125,0.96875	Agrees,Agrees
+F189	exp or log	20	0.53125,0.46875	Agrees,Agrees
+F190	exp or log	20	-0.53125,0.53125	Agrees,Agrees
+F180	exp or log	20	-0.53125,0.53125	Agrees,Agrees
+F179	exp or log	20	-0.53125,0.53125	Agrees,Agrees
+H20	exp or log	20	1.03125,0.96875	Agrees,Agrees
+H481	exp or log	20	1.03125,0.96875	Agrees,Agrees
+F194	exp or log	20	2.03125,1.96875	Agrees,Agrees
+F600	exp or log	20	0.15625,0.09375	Agrees,Agrees
+F187	exp or log	20	-0.53125,0.53125	Agrees,Agrees
+H55	exp or log	20	0.53125,0.46875	Agrees,Agrees
+H252	exp or log	20	0.53125,0.46875	Agrees,Agrees
+H479	exp or log	20	0.53125,0.46875	Agrees,Agrees
+F612	exp or log	20	0.53125,0.46875	Agrees,Agrees
+F610	exp or log	20	0.53125,0.46875	Agrees,Agrees
+F633	exp or log	20	0.53125,0.46875	Agrees,Agrees
+F632	exp or log	20	0.15625,0.09375	Agrees,Agrees
+F607	function jets	2	-0.53125,0.53125	Agrees,Agrees
+F609	function jets	2	-0.53125,0.53125	Agrees,Agrees
+F522	hyperbolic	9	-0.53125,0.53125	Agrees,Agrees
+F459	hyperbolic	9	-0.53125,0.53125	Agrees,Agrees
+F545	hyperbolic	9	-0.53125,0.53125	Agrees,Agrees
+F552	hyperbolic	9	0.53125,0.46875	Agrees,Agrees
+F551	hyperbolic	9	-0.53125,0.53125	Agrees,Agrees
+F624	hyperbolic	9	0.53125,0.46875	Agrees,Agrees
+F476	hyperbolic	9	-0.53125,0.53125	Inconclusive at 2^-25 then Inconclusive at 2^-20 then Agrees at a=1.7,Inconclusive at 2^-25 then Inconclusive at 2^-20 then Agrees at a=1.7
+H511	hyperbolic	9	1.03125,0.96875	Agrees,Agrees
+H509	hyperbolic	9	1.03125,0.96875	Agrees,Agrees
+F260	hypergeometric	12	-0.46875,-0.53125	Agrees,Agrees
+F344	hypergeometric	12	-0.46875,-0.53125	Agrees,Agrees
+F249	hypergeometric	12	1.96875,-1.96875	Evaluator unavailable then Agrees on the principal real axis,Agrees
+F474	hypergeometric	12	1.03125,0.96875	Agrees,Agrees
+F270	hypergeometric	12	-1.96875,-2.03125	Agrees,Agrees
+H386	hypergeometric	12	0.53125,0.46875	Agrees,Agrees
+H387	hypergeometric	12	0.53125,0.46875	Agrees,Agrees
+H587	hypergeometric	12	-1.03125,1.03125	Agrees,Agrees
+F197	hypergeometric	12	-0.46875,-0.53125	Agrees,Agrees
+F248	hypergeometric	12	-1.96875,-2.03125	Agrees,Agrees
+F324	hypergeometric	12	-1.03125,1.03125	Agrees,Agrees
+F334	hypergeometric	12	-1.03125,1.03125	Agrees,Agrees
+F584	inverse functions	30	-0.46875,-0.53125	Agrees,Agrees
+F454	inverse functions	30	-0.53125,0.53125	Agrees,Agrees
+H390	inverse functions	30	-0.15625,0.15625	Agrees,Agrees
+H391	inverse functions	30	-0.15625,0.15625	Agrees,Agrees
+H364	inverse functions	30	0.15625,0.09375	Agrees,Agrees
+H371	inverse functions	30	0.15625,0.09375	Agrees,Agrees
+H361	inverse functions	30	0.15625,0.09375	Agrees,Agrees
+H369	inverse functions	30	0.15625,0.09375	Agrees,Agrees
+H393	inverse functions	30	0.15625,0.09375	Agrees,Agrees
+H394	inverse functions	30	0.15625,0.09375	Agrees,Agrees
+H404	inverse functions	30	0.53125,0.46875	Agrees,Agrees
+H405	inverse functions	30	0.53125,0.46875	Agrees,Agrees
+F583	inverse functions	30	0.53125,0.46875	Agrees,Agrees
+F576	inverse functions	30	0.15625,0.09375	Agrees,Agrees
+F445	inverse functions	30	0.53125,0.46875	Agrees,Agrees
+F452	inverse functions	30	-0.53125,0.53125	Agrees,Agrees
+F451	inverse functions	30	0.53125,0.46875	Agrees,Agrees
+H426	inverse functions	30	-0.46875,-0.53125	Agrees,Agrees
+H428	inverse functions	30	-0.46875,-0.53125	Agrees,Agrees
+H452	inverse functions	30	-2.03125,2.03125	Agrees,Agrees
+H453	inverse functions	30	-2.03125,2.03125	Agrees,Agrees
+F437	inverse functions	30	0.53125,0.46875	Agrees,Agrees
+H427	inverse functions	30	-1.96875,-2.03125	Agrees,Agrees
+H429	inverse functions	30	-1.96875,-2.03125	Agrees,Agrees
+H506	inverse functions	30	-0.53125,0.53125	Agrees,Agrees
+H508	inverse functions	30	-0.53125,0.53125	Agrees,Agrees
+H507	inverse functions	30	-0.53125,0.53125	Agrees,Agrees
+H510	inverse functions	30	-0.53125,0.53125	Agrees,Agrees
+F436	inverse functions	30	0.53125,0.46875	Agrees,Agrees
+F588	inverse functions	30	-0.53125,0.53125	Agrees,Agrees
+F616	other	4	0.53125,0.46875	Agrees,Agrees
+F617	other	4	-0.53125,0.53125	Agrees,Agrees
+F628	other	4	-0.53125,0.53125	Agrees,Agrees
+F611	other	4	-0.53125,0.53125	Agrees,Agrees
+D2	periodic equation	1	k=-19,37 (both families)	exact residues agree
+F623	piecewise	30	0.53125,0.46875	Agrees,Agrees
+F438	piecewise	30	0.53125,0.46875	Agrees,Agrees
+F615	piecewise	30	-0.53125,0.53125	Agrees,Agrees
+F618	piecewise	30	-0.53125,0.53125	Agrees,Agrees
+F429	piecewise	30	-3.03125,3.03125	Agrees,Agrees
+F613	piecewise	30	0.53125,0.46875	Agrees,Agrees
+H4	piecewise	30	1.03125,0.96875	Agrees,Agrees
+H493	piecewise	30	1.03125,0.96875	Agrees,Agrees
+H44	piecewise	30	1.03125,0.96875	Agrees,Agrees
+H253	piecewise	30	1.03125,0.96875	Agrees,Agrees
+F412	piecewise	30	0.53125,0.46875	Agrees,Agrees
+F562	piecewise	30	1.03125,0.96875	Agrees,Agrees
+F622	piecewise	30	0.53125,0.46875	Agrees,Agrees
+F500	piecewise	30	-0.53125,0.53125	Agrees,Agrees
+F432	piecewise	30	-0.15625,0.15625	Agrees,Agrees
+F482	piecewise	30	-0.53125,0.53125	Agrees,Agrees
+F267	piecewise	30	-0.53125,0.53125	Agrees,Agrees
+F297	piecewise	30	1.96875,-1.96875	Evaluator unavailable then Agrees on the principal real axis,Agrees
+F170	piecewise	30	1.03125,0.96875	Agrees,Agrees
+F296	piecewise	30	1.96875,-1.96875	Evaluator unavailable then Agrees on the principal real axis,Agrees
+F414	piecewise	30	0.15625,0.09375	Agrees,Agrees
+F219	piecewise	30	-0.53125,0.53125	Agrees,Agrees
+H431	piecewise	30	-0.15625,0.15625	Agrees,Agrees
+H433	piecewise	30	0.53125,0.46875	Agrees,Agrees
+H430	piecewise	30	-0.15625,0.15625	Agrees,Agrees
+F422	piecewise	30	-0.15625,0.15625	Agrees,Agrees
+F466	piecewise	30	2.03125,1.96875	Agrees,Agrees
+F563	piecewise	30	1.03125,0.96875	Agrees,Agrees
+F464	piecewise	30	-0.53125,0.53125	Agrees,Agrees
+F597	piecewise	30	0.15625,0.09375	Agrees,Agrees
+F629	powers and radicals	16	-0.53125,0.53125	Agrees,Agrees
+F4	powers and radicals	16	-0.46875,-0.53125	Agrees,Agrees
+F97	powers and radicals	16	0.53125,0.46875	Agrees,Agrees
+F458	powers and radicals	16	-0.15625,0.15625	Agrees,Agrees
+F62	powers and radicals	16	-0.53125,0.53125	Agrees,Agrees
+F631	powers and radicals	16	0.53125,0.46875	Agrees,Agrees
+F33	powers and radicals	16	-3.03125,3.03125	Agrees,Agrees
+F46	powers and radicals	16	0.53125,0.46875	Agrees,Agrees
+F636	powers and radicals	16	0.53125,0.46875	Agrees,Agrees
+F47	powers and radicals	16	0.53125,0.46875	Agrees,Agrees
+F630	powers and radicals	16	-0.53125,0.53125	Agrees,Agrees
+F635	powers and radicals	16	0.53125,0.46875	Agrees,Agrees
+F634	powers and radicals	16	0.53125,0.46875	Agrees,Agrees
+F621	powers and radicals	16	0.53125,0.46875	Agrees,Agrees
+F166	powers and radicals	16	0.53125,0.46875	Agrees,Agrees
+F620	powers and radicals	16	0.53125,0.46875	Agrees,Agrees
+J4	univariate representation	1	all 3 roots on diagonal	exact eliminant and 5 coordinates agree

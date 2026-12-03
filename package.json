@@ -1,0 +1,25 @@
+{
+  "name": "certicas",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./browser/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./worker": "./dist/worker.js"
+  },
+  "scripts": {
+    "build": "node browser/build.mjs",
+    "test:browser-api": "npm run build && node --test browser/api.test.mjs"
+  },
+  "devDependencies": {
+    "@jitl/quickjs-singlefile-browser-release-sync": "0.32.0",
+    "@noble/hashes": "2.0.1",
+    "esbuild": "0.27.2",
+    "playwright-core": "1.63.0",
+    "quickjs-emscripten-core": "0.32.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "integer-factorization-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "node check.mjs",
+    "bench:browser": "node browser-test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1",
+    "typescript": "7.0.2"
+  }
+}

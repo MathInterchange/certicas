@@ -1,0 +1,10 @@
+{
+  "name": "checked-cas",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./factor.ts",
+  "engines": {
+    "node": ">=24"
+  }
+}

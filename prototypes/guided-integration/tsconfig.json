@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "..",
+    "outDir": "./build",
+    "lib": ["ES2022"]
+  },
+  "include": ["study.ts", "notation.ts", "differentiation.ts"]
+}

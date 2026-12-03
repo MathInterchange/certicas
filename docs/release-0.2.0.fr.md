@@ -1,0 +1,11 @@
+# Version 0.2.0 du 3 décembre 2026
+
+Le noyau certifie quatre bases de Gröbner supplémentaires dans l’ordre gradué lexicographique inverse. Katsura8 et Katsura9 passent chacun sur ℚ et sur le corps premier du benchmark (G7 à G10). Sur le même corpus de 1 519 problèmes, le total passe de **1 270 à 1 274 réussites certifiées** et la famille G de **26 à 30 sur 37**. [Tableau par famille et par moteur](../benchmarks/SCOREBOARD.md)
+
+Pour Katsura9 sur ℚ, le vérificateur contrôle 272 identités polynomiales et le rang de chaque bloc de degré. La plus grande borne sur les coefficients résiduels tient sur 649 bits. L’appartenance à l’idéal initial et la dimension 512 du quotient justifient la base produite. Le plafond de calcul est de 2 048 bits. [Certificat et coûts de vérification](../benchmarks/README.md#exact-rational-certificate-for-katsura9-g9)
+
+**236 résultats** ont un certificat sur leur domaine et attendent un verdict du correcteur. Un échantillon de 34 cas a fait l’objet de contrôles complémentaires, dont 64 comparaisons de dérivées. La portée de chaque certificat reste celle de sa requête et de ses prémisses. F349 conserve son désaccord de branche, F608 son énoncé sous-déterminé. Les sept systèmes encore ouverts sont G17, G18 et G33 à G37. [Diagnostics de l’échantillon](../benchmarks/results/ungraded-review.tsv) · [Essais sur les sept systèmes](../benchmarks/README.md#trials-on-the-seven-remaining-systems)
+
+Les nouveaux calculs de Gröbner sont accessibles dans le noyau interne. Le paquet ESM fournit au navigateur et au Worker l’API `evaluate(request, budget)` pour `compute`, `differentiate` et `integrate`. Deux constructions dans des répertoires neufs avec le fichier de verrouillage de la version 0.2.0 ont produit quatre fichiers identiques octet pour octet. Leurs empreintes sont également identiques à celles de la distribution navigateur 0.1.0. [Contrat de l’API](cascad-integration.md) · [Empreintes SHA-256](dist-SHA256SUMS)
+
+**Validation de la version.** Les 6 038 cas de conformité OSR reproduisent l’expression, la suite ordonnée de règles et l’indicateur de forme normale attendus. Les 460 tests Node, 47 tests Python et 466 vérifications Julia passent. Les deux builds ont exécuté les tests de l’API publique. Chromium a aussi vérifié le même résultat et la même trace dans la page et dans un Worker ESM.

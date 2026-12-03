@@ -1,0 +1,165 @@
+baseline_group	case	replaced_exponents	projected_kernel_result
+Parameter powers	F31	-	no named integer specialization
+Parameter powers	F50	-	no named integer specialization
+Parameter powers	F51	-	no named integer specialization
+Parameter powers	F70	-	no named integer specialization
+Parameter powers	F71	-	no named integer specialization
+Parameter powers	F72	-	no named integer specialization
+Parameter powers	F76	-	no named integer specialization
+Parameter powers	F81	-	no named integer specialization
+Parameter powers	F86	-	no named integer specialization
+Parameter powers	F87	-	no named integer specialization
+Parameter powers	F96	-	no named integer specialization
+Parameter powers	F98	-	no named integer specialization
+Parameter powers	F106	-	no named integer specialization
+Parameter powers	F107	-	no named integer specialization
+Parameter powers	F124	-	no named integer specialization
+Parameter powers	F141	-	no named integer specialization
+Parameter powers	F144	-	no named integer specialization
+Parameter powers	F148	-	no named integer specialization
+Parameter powers	F149	-	no named integer specialization
+Parameter powers	F150	-	no named integer specialization
+Exponential or logarithmic	H4	-	no named integer specialization
+Exponential or logarithmic	H20	-	no named integer specialization
+Parameter powers	H24	-	no named integer specialization
+Parameter powers	H26	-	no named integer specialization
+Parameter powers	H28	-	no named integer specialization
+Parameter powers	H31	-	no named integer specialization
+Exponential or logarithmic	H35	-	no named integer specialization
+Parameter powers	H38	-	no named integer specialization
+Parameter powers	H40	-	no named integer specialization
+Parameter powers	H41	-	no named integer specialization
+Exponential or logarithmic	H44	-	no named integer specialization
+Parameter powers	H45	-	no named integer specialization
+Exponential or logarithmic	H46	-	no named integer specialization
+Parameter powers	H47	-	no named integer specialization
+Exponential or logarithmic	H48	-	no named integer specialization
+Exponential or logarithmic	H49	-	no named integer specialization
+Exponential or logarithmic	H50	-	no named integer specialization
+Exponential or logarithmic	H51	m=2,s=3,r=2,p=2,q=3	unsupported
+Exponential or logarithmic	H52	-	no named integer specialization
+Exponential or logarithmic	H53	-	no named integer specialization
+Exponential or logarithmic	H54	-	no named integer specialization
+Exponential or logarithmic	H55	-	no named integer specialization
+Exponential or logarithmic	H56	-	no named integer specialization
+Exponential or logarithmic	H58	-	no named integer specialization
+Exponential or logarithmic	H59	-	no named integer specialization
+Exponential or logarithmic	H60	s=3,r=2,p=2,q=3	unsupported
+Exponential or logarithmic	H62	-	no named integer specialization
+Exponential or logarithmic	H65	p=2,n=3	unsupported
+Parameter powers	H68	-	no named integer specialization
+Exponential or logarithmic	H69	-	no named integer specialization
+Parameter powers	H71	m=-2	unsupported
+Parameter powers	H74	-	no named integer specialization
+Parameter powers	H75	-	no named integer specialization
+Parameter powers	H77	m=2,p=2,n=3,q=3,r=2	conditional primitive
+Parameter powers	H78	p=2	conditional primitive
+Parameter powers	H79	m=2,p=2	conditional primitive
+Parameter powers	H80	m=2,p=2	conditional primitive
+Exponential or logarithmic	H84	p=2,n=3	unsupported
+Exponential or logarithmic	H85	p=2,n=3,r=2	unsupported
+Exponential or logarithmic	H86	p=2,n=3	unsupported
+Exponential or logarithmic	H87	p=2,n=3,r=2	unsupported
+Exponential or logarithmic	H88	m=2,p=2,n=3,q=3,r=2	unsupported
+Exponential or logarithmic	H89	r=2,m=2,p=2,n=3	unsupported
+Exponential or logarithmic	H90	p=2,n=3	unsupported
+Exponential or logarithmic	H91	m=2,p=2,n=3	unsupported
+Exponential or logarithmic	H92	p=2,n=3,m=2	unsupported
+Exponential or logarithmic	H93	q=3,p=2	unsupported
+Exponential or logarithmic	H94	m=2,q=3,p=2,n=3	unsupported
+Parameter powers	H117	p=-3	unsupported
+Parameter powers	H118	p=-3	unsupported
+Parameter powers	H119	p=-3	unsupported
+Parameter powers	H120	m=-2	unsupported
+Exponential or logarithmic	H122	q=1,p=-3,n=2	unsupported
+Parameter powers	H125	p=-3	unsupported
+Exponential or logarithmic	H127	q=1,p=-3,n=2	unsupported
+Exponential or logarithmic	H131	q=3,p=2,n=3	unsupported
+Exponential or logarithmic	H135	p=2,n=3,q=3,r=2	unsupported
+Exponential or logarithmic	H136	-	no named integer specialization
+Exponential or logarithmic	H137	q=3,p=2,n=3	unsupported
+Parameter powers	H140	p=-3	unsupported
+Parameter powers	H141	p=-3	unsupported
+Parameter powers	H142	p=2	conditional primitive
+Parameter powers	H143	m=2,p=2,n=3	conditional primitive
+Parameter powers	H144	n=2	unsupported
+Exponential or logarithmic	H145	r=2,n=3,m=2,q=3	unsupported
+Exponential or logarithmic	H146	r=2,n=3,p=2,m=2,q=3	unsupported
+Exponential or logarithmic	H147	m=2,r=2,n=3,q=3	unsupported
+Exponential or logarithmic	H148	m=2,r=2,n=3,p=2,q=3	unsupported
+Parameter powers	H154	m=2,p=2,n=3	conditional primitive
+Parameter powers	H157	-	no named integer specialization
+Parameter powers	H158	-	no named integer specialization
+Parameter powers	H159	p=-3,n=2,q=1,r=2	conditional primitive
+Exponential or logarithmic	H164	-	no named integer specialization
+Parameter powers	H165	m=2,n=3	unsupported
+Parameter powers	H168	m=2,p=2,n=3	conditional primitive
+Parameter powers	H171	m=2,p=2	conditional primitive
+Parameter powers	H172	m=2,p=2	conditional primitive
+Parameter powers	H173	-	no named integer specialization
+Parameter powers	H174	-	no named integer specialization
+Parameter powers	H176	-	no named integer specialization
+Parameter powers	H177	p=-3	unsupported
+Parameter powers	H178	p=-3	unsupported
+Parameter powers	H179	p=-3	unsupported
+Parameter powers	H180	p=2	conditional primitive
+Parameter powers	H181	m=-2	unsupported
+Parameter powers	H182	p=-3	unsupported
+Parameter powers	H185	-	no named integer specialization
+Parameter powers	H186	p=-3,n=2,q=1,r=2	conditional primitive
+Exponential or logarithmic	H201	p=2,n=3	unsupported
+Exponential or logarithmic	H210	-	no named integer specialization
+Exponential or logarithmic	H211	q=1,p=-3,n=2	unsupported
+Exponential or logarithmic	H214	m=2,p=2,n=3,q=3,r=2	unsupported
+Exponential or logarithmic	H215	r=2,n=3,p=2,m=2,q=3	unsupported
+Exponential or logarithmic	H216	m=2,r=2,n=3,p=2,q=3	unsupported
+Exponential or logarithmic	H220	q=3,p=2	unsupported
+Exponential or logarithmic	H221	p=2,n=3	unsupported
+Parameter powers	H222	-	no named integer specialization
+Parameter powers	H223	-	no named integer specialization
+Parameter powers	H225	-	no named integer specialization
+Parameter powers	H228	-	no named integer specialization
+Parameter powers	H229	-	no named integer specialization
+Parameter powers	H230	-	no named integer specialization
+Parameter powers	H241	n=2	unsupported
+Exponential or logarithmic	H242	-	no named integer specialization
+Exponential or logarithmic	H243	-	no named integer specialization
+Exponential or logarithmic	H244	s=3,r=2,p=2,q=3	unsupported
+Exponential or logarithmic	H245	-	no named integer specialization
+Exponential or logarithmic	H246	m=2,s=3,r=2,p=2,q=3	unsupported
+Exponential or logarithmic	H247	q=1,p=-3,n=2	unsupported
+Exponential or logarithmic	H248	-	no named integer specialization
+Exponential or logarithmic	H249	m=2,p=2,n=3	unsupported
+Exponential or logarithmic	H250	r=2,m=2,p=2,n=3	unsupported
+Exponential or logarithmic	H251	-	no named integer specialization
+Exponential or logarithmic	H252	-	no named integer specialization
+Exponential or logarithmic	H253	-	no named integer specialization
+Exponential or logarithmic	H254	-	no named integer specialization
+Exponential or logarithmic	H255	-	no named integer specialization
+Parameter powers	H259	-	no named integer specialization
+Parameter powers	H264	-	no named integer specialization
+Exponential or logarithmic	H269	-	no named integer specialization
+Exponential or logarithmic	H460	-	no named integer specialization
+Parameter powers	H468	m=2	unsupported
+Parameter powers	H469	m=2	unsupported
+Exponential or logarithmic	H479	-	no named integer specialization
+Exponential or logarithmic	H480	-	no named integer specialization
+Exponential or logarithmic	H481	-	no named integer specialization
+Exponential or logarithmic	H493	-	no named integer specialization
+Parameter powers	H526	-	no named integer specialization
+Parameter powers	H529	m=2,p=2,n=3	conditional primitive
+Parameter powers	H530	-	no named integer specialization
+Parameter powers	H531	-	no named integer specialization
+Parameter powers	H532	m=-2	unsupported
+Parameter powers	H533	m=-2,n=2,p=-3	unsupported
+Parameter powers	H535	m=2,n=3,p=2	conditional primitive
+Parameter powers	H538	-	no named integer specialization
+Parameter powers	H542	p=-3,q=1	unsupported
+Parameter powers	H543	m=-2,n=2,p=-3	unsupported
+Parameter powers	H544	-	no named integer specialization
+Parameter powers	H547	m=-2,p=-3,n=2	unsupported
+Parameter powers	H548	-	no named integer specialization
+Parameter powers	H549	-	no named integer specialization
+Parameter powers	H550	m=-2	unsupported
+Parameter powers	H551	m=2,n=3,p=2	conditional primitive
+Parameter powers	H552	m=-2,p=-3,n=2	unsupported

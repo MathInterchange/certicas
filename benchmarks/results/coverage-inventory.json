@@ -1,0 +1,997 @@
+{
+  "pin": "128388b28fb59e8f6669bf308efd1071d92e310a",
+  "blobs": {
+    "D": {
+      "path": "D_coverage/problems.jl",
+      "object": "8072487a3b298fa0c51aacb81dd5c4c8e6fbfe2b"
+    },
+    "E": {
+      "path": "E_suite/problems.jl",
+      "object": "1c60301f29e6609422a6ec8ae9176374019f04b3"
+    }
+  },
+  "cases": [
+    {
+      "id": "D1",
+      "family": "D",
+      "index": 1,
+      "name": "factor x^4-1",
+      "domain": "Polynomial algebra",
+      "operation": "factor"
+    },
+    {
+      "id": "D2",
+      "family": "D",
+      "index": 2,
+      "name": "solve cos(x)=1/2 exactly",
+      "domain": "Equations",
+      "operation": "solve"
+    },
+    {
+      "id": "D3",
+      "family": "D",
+      "index": 3,
+      "name": "isolve 21u+28v=7",
+      "domain": "Equations",
+      "operation": "diophantine"
+    },
+    {
+      "id": "D4",
+      "family": "D",
+      "index": 4,
+      "name": "laplace exp(-2t) sin(3t)",
+      "domain": "Transforms",
+      "operation": "laplace"
+    },
+    {
+      "id": "D5",
+      "family": "D",
+      "index": 5,
+      "name": "ilaplace 1/(s^2+1)",
+      "domain": "Transforms",
+      "operation": "ilaplace"
+    },
+    {
+      "id": "D6",
+      "family": "D",
+      "index": 6,
+      "name": "ztrans n",
+      "domain": "Transforms",
+      "operation": "ztrans"
+    },
+    {
+      "id": "D7",
+      "family": "D",
+      "index": 7,
+      "name": "partfrac x/(x^2-1)",
+      "domain": "Polynomial algebra",
+      "operation": "partfrac"
+    },
+    {
+      "id": "D8",
+      "family": "D",
+      "index": 8,
+      "name": "desolve y'=-2y, y(0)=1",
+      "domain": "Calculus and differential equations",
+      "operation": "desolve_ivp"
+    },
+    {
+      "id": "D9",
+      "family": "D",
+      "index": 9,
+      "name": "limit sin(x)/x at 0",
+      "domain": "Calculus and differential equations",
+      "operation": "limit"
+    },
+    {
+      "id": "D10",
+      "family": "D",
+      "index": 10,
+      "name": "limit (1+1/x)^x at inf",
+      "domain": "Calculus and differential equations",
+      "operation": "limit"
+    },
+    {
+      "id": "D11",
+      "family": "D",
+      "index": 11,
+      "name": "series exp(x) order 6",
+      "domain": "Calculus and differential equations",
+      "operation": "series"
+    },
+    {
+      "id": "D12",
+      "family": "D",
+      "index": 12,
+      "name": "sum k^2, k=1..n closed form",
+      "domain": "Calculus and differential equations",
+      "operation": "sum"
+    },
+    {
+      "id": "D13",
+      "family": "D",
+      "index": 13,
+      "name": "integrate exp(-x^2) (erf)",
+      "domain": "Calculus and differential equations",
+      "operation": "integrate"
+    },
+    {
+      "id": "D14",
+      "family": "D",
+      "index": 14,
+      "name": "gcd (x^2-1)(x+2), (x+1)(x+2)^2",
+      "domain": "Polynomial algebra",
+      "operation": "gcd"
+    },
+    {
+      "id": "D15",
+      "family": "D",
+      "index": 15,
+      "name": "resultant x^2+ax+1, x^2+bx+1",
+      "domain": "Polynomial algebra",
+      "operation": "resultant"
+    },
+    {
+      "id": "D16",
+      "family": "D",
+      "index": 16,
+      "name": "discriminant ax^2+bx+c",
+      "domain": "Polynomial algebra",
+      "operation": "discriminant"
+    },
+    {
+      "id": "D17",
+      "family": "D",
+      "index": 17,
+      "name": "groebner [x^2+y^2-2, x-y]",
+      "domain": "Polynomial algebra",
+      "operation": "groebner"
+    },
+    {
+      "id": "D18",
+      "family": "D",
+      "index": 18,
+      "name": "cfactor x^2+1 over C",
+      "domain": "Polynomial algebra",
+      "operation": "cfactor"
+    },
+    {
+      "id": "D19",
+      "family": "D",
+      "index": 19,
+      "name": "det [[a,b],[c,x]]",
+      "domain": "Linear algebra",
+      "operation": "det"
+    },
+    {
+      "id": "D20",
+      "family": "D",
+      "index": 20,
+      "name": "eigenvals [[a,1],[1,a]]",
+      "domain": "Linear algebra",
+      "operation": "eigenvals"
+    },
+    {
+      "id": "D21",
+      "family": "D",
+      "index": 21,
+      "name": "ifactor 60-digit semiprime",
+      "domain": "Number theory",
+      "operation": "ifactor"
+    },
+    {
+      "id": "D22",
+      "family": "D",
+      "index": 22,
+      "name": "simplify sqrt(x^2) with x>0",
+      "domain": "Simplification",
+      "operation": "assume_simplify"
+    },
+    {
+      "id": "D23",
+      "family": "D",
+      "index": 23,
+      "name": "trigsimp sin(2x)-2sin(x)cos(x)",
+      "domain": "Simplification",
+      "operation": "trigsimp"
+    },
+    {
+      "id": "E1",
+      "family": "E",
+      "index": 1,
+      "name": "sqrt(tan x)",
+      "domain": "Indefinite integrals"
+    },
+    {
+      "id": "E2",
+      "family": "E",
+      "index": 2,
+      "name": "Chebyshev's pseudo-elliptic integral",
+      "domain": "Indefinite integrals"
+    },
+    {
+      "id": "E3",
+      "family": "E",
+      "index": 3,
+      "name": "An arctangent of a radical",
+      "domain": "Indefinite integrals"
+    },
+    {
+      "id": "E4",
+      "family": "E",
+      "index": 4,
+      "name": "A quintic denominator",
+      "domain": "Indefinite integrals"
+    },
+    {
+      "id": "E5",
+      "family": "E",
+      "index": 5,
+      "name": "A fourth root",
+      "domain": "Indefinite integrals"
+    },
+    {
+      "id": "E6",
+      "family": "E",
+      "index": 6,
+      "name": "Parts, twice",
+      "domain": "Indefinite integrals"
+    },
+    {
+      "id": "E7",
+      "family": "E",
+      "index": 7,
+      "name": "Exponential and logarithm (Risch)",
+      "domain": "Indefinite integrals"
+    },
+    {
+      "id": "E8",
+      "family": "E",
+      "index": 8,
+      "name": "A Bessel function, to Struve functions",
+      "domain": "Indefinite integrals"
+    },
+    {
+      "id": "E9",
+      "family": "E",
+      "index": 9,
+      "name": "The error function squared",
+      "domain": "Indefinite integrals"
+    },
+    {
+      "id": "E10",
+      "family": "E",
+      "index": 10,
+      "name": "Bose-Einstein type",
+      "domain": "Definite integrals"
+    },
+    {
+      "id": "E11",
+      "family": "E",
+      "index": 11,
+      "name": "Serret's integral",
+      "domain": "Definite integrals"
+    },
+    {
+      "id": "E12",
+      "family": "E",
+      "index": 12,
+      "name": "A symmetry trick",
+      "domain": "Definite integrals"
+    },
+    {
+      "id": "E13",
+      "family": "E",
+      "index": 13,
+      "name": "Log-sine",
+      "domain": "Definite integrals"
+    },
+    {
+      "id": "E14",
+      "family": "E",
+      "index": 14,
+      "name": "Ahmed's integral",
+      "domain": "Definite integrals"
+    },
+    {
+      "id": "E15",
+      "family": "E",
+      "index": 15,
+      "name": "Laplace's integral",
+      "domain": "Definite integrals"
+    },
+    {
+      "id": "E16",
+      "family": "E",
+      "index": 16,
+      "name": "A dilogarithm value",
+      "domain": "Definite integrals"
+    },
+    {
+      "id": "E17",
+      "family": "E",
+      "index": 17,
+      "name": "Euler's constant",
+      "domain": "Definite integrals"
+    },
+    {
+      "id": "E18",
+      "family": "E",
+      "index": 18,
+      "name": "A Gaussian with a cosine",
+      "domain": "Definite integrals"
+    },
+    {
+      "id": "E19",
+      "family": "E",
+      "index": 19,
+      "name": "Frullani's integral",
+      "domain": "Definite integrals"
+    },
+    {
+      "id": "E20",
+      "family": "E",
+      "index": 20,
+      "name": "The error function",
+      "domain": "Definite integrals"
+    },
+    {
+      "id": "E21",
+      "family": "E",
+      "index": 21,
+      "name": "A Bessel function on the half-line",
+      "domain": "Definite integrals"
+    },
+    {
+      "id": "E22",
+      "family": "E",
+      "index": 22,
+      "name": "A damped Bessel function",
+      "domain": "Definite integrals"
+    },
+    {
+      "id": "E23",
+      "family": "E",
+      "index": 23,
+      "name": "A pendulum's period",
+      "domain": "Definite integrals"
+    },
+    {
+      "id": "E24",
+      "family": "E",
+      "index": 24,
+      "name": "zeta(4)",
+      "domain": "Sums and products"
+    },
+    {
+      "id": "E25",
+      "family": "E",
+      "index": 25,
+      "name": "Harmonic numbers",
+      "domain": "Sums and products"
+    },
+    {
+      "id": "E26",
+      "family": "E",
+      "index": 26,
+      "name": "Dirichlet beta(3)",
+      "domain": "Sums and products"
+    },
+    {
+      "id": "E27",
+      "family": "E",
+      "index": 27,
+      "name": "Arithmetic-geometric",
+      "domain": "Sums and products"
+    },
+    {
+      "id": "E28",
+      "family": "E",
+      "index": 28,
+      "name": "A central binomial series",
+      "domain": "Sums and products"
+    },
+    {
+      "id": "E29",
+      "family": "E",
+      "index": 29,
+      "name": "Vandermonde's identity",
+      "domain": "Sums and products"
+    },
+    {
+      "id": "E30",
+      "family": "E",
+      "index": 30,
+      "name": "A closed form in n",
+      "domain": "Sums and products"
+    },
+    {
+      "id": "E31",
+      "family": "E",
+      "index": 31,
+      "name": "A polylogarithm value",
+      "domain": "Sums and products"
+    },
+    {
+      "id": "E32",
+      "family": "E",
+      "index": 32,
+      "name": "A telescoping product",
+      "domain": "Sums and products"
+    },
+    {
+      "id": "E33",
+      "family": "E",
+      "index": 33,
+      "name": "Wallis's product",
+      "domain": "Sums and products"
+    },
+    {
+      "id": "E34",
+      "family": "E",
+      "index": 34,
+      "name": "tan sin - sin tan",
+      "domain": "Limits"
+    },
+    {
+      "id": "E35",
+      "family": "E",
+      "index": 35,
+      "name": "Stirling",
+      "domain": "Limits"
+    },
+    {
+      "id": "E36",
+      "family": "E",
+      "index": 36,
+      "name": "A second-order term of e",
+      "domain": "Limits"
+    },
+    {
+      "id": "E37",
+      "family": "E",
+      "index": 37,
+      "name": "Nested exponentials (Gruntz)",
+      "domain": "Limits"
+    },
+    {
+      "id": "E38",
+      "family": "E",
+      "index": 38,
+      "name": "Cancelling poles",
+      "domain": "Limits"
+    },
+    {
+      "id": "E39",
+      "family": "E",
+      "index": 39,
+      "name": "A ratio of Gamma functions",
+      "domain": "Limits"
+    },
+    {
+      "id": "E40",
+      "family": "E",
+      "index": 40,
+      "name": "A power of sinc",
+      "domain": "Limits"
+    },
+    {
+      "id": "E41",
+      "family": "E",
+      "index": 41,
+      "name": "A bounded oscillation",
+      "domain": "Limits"
+    },
+    {
+      "id": "E42",
+      "family": "E",
+      "index": 42,
+      "name": "A sextic system",
+      "domain": "Equations and inequalities"
+    },
+    {
+      "id": "E43",
+      "family": "E",
+      "index": 43,
+      "name": "A quintic solvable by radicals",
+      "domain": "Equations and inequalities"
+    },
+    {
+      "id": "E44",
+      "family": "E",
+      "index": 44,
+      "name": "Every solution of cos x = 1/2",
+      "domain": "Equations and inequalities"
+    },
+    {
+      "id": "E45",
+      "family": "E",
+      "index": 45,
+      "name": "Lambert's W",
+      "domain": "Equations and inequalities"
+    },
+    {
+      "id": "E46",
+      "family": "E",
+      "index": 46,
+      "name": "A symmetric system",
+      "domain": "Equations and inequalities"
+    },
+    {
+      "id": "E47",
+      "family": "E",
+      "index": 47,
+      "name": "A quartic inequality",
+      "domain": "Equations and inequalities"
+    },
+    {
+      "id": "E48",
+      "family": "E",
+      "index": 48,
+      "name": "Absolute values",
+      "domain": "Equations and inequalities"
+    },
+    {
+      "id": "E49",
+      "family": "E",
+      "index": 49,
+      "name": "Quantifier elimination",
+      "domain": "Equations and inequalities"
+    },
+    {
+      "id": "E50",
+      "family": "E",
+      "index": 50,
+      "name": "Cyclotomic factors",
+      "domain": "Polynomial algebra"
+    },
+    {
+      "id": "E51",
+      "family": "E",
+      "index": 51,
+      "name": "A symmetric septic",
+      "domain": "Polynomial algebra"
+    },
+    {
+      "id": "E52",
+      "family": "E",
+      "index": 52,
+      "name": "Factoring over Q(sqrt 2)",
+      "domain": "Polynomial algebra"
+    },
+    {
+      "id": "E53",
+      "family": "E",
+      "index": 53,
+      "name": "The cyclic-6 system",
+      "domain": "Polynomial algebra"
+    },
+    {
+      "id": "E54",
+      "family": "E",
+      "index": 54,
+      "name": "Implicitization",
+      "domain": "Polynomial algebra"
+    },
+    {
+      "id": "E55",
+      "family": "E",
+      "index": 55,
+      "name": "Polynomial decomposition",
+      "domain": "Polynomial algebra"
+    },
+    {
+      "id": "E56",
+      "family": "E",
+      "index": 56,
+      "name": "Denesting",
+      "domain": "Simplification and algebraic numbers"
+    },
+    {
+      "id": "E57",
+      "family": "E",
+      "index": 57,
+      "name": "Ramanujan's denesting",
+      "domain": "Simplification and algebraic numbers"
+    },
+    {
+      "id": "E58",
+      "family": "E",
+      "index": 58,
+      "name": "A heptagon sum",
+      "domain": "Simplification and algebraic numbers"
+    },
+    {
+      "id": "E59",
+      "family": "E",
+      "index": 59,
+      "name": "A minimal polynomial",
+      "domain": "Simplification and algebraic numbers"
+    },
+    {
+      "id": "E60",
+      "family": "E",
+      "index": 60,
+      "name": "A trigonometric identity",
+      "domain": "Simplification and algebraic numbers"
+    },
+    {
+      "id": "E61",
+      "family": "E",
+      "index": 61,
+      "name": "Gauss's 17-gon",
+      "domain": "Simplification and algebraic numbers"
+    },
+    {
+      "id": "E62",
+      "family": "E",
+      "index": 62,
+      "name": "An inverse cosine, with assumptions",
+      "domain": "Simplification and algebraic numbers"
+    },
+    {
+      "id": "E63",
+      "family": "E",
+      "index": 63,
+      "name": "Airy",
+      "domain": "Differential equations"
+    },
+    {
+      "id": "E64",
+      "family": "E",
+      "index": 64,
+      "name": "Bessel, order 1/2",
+      "domain": "Differential equations"
+    },
+    {
+      "id": "E65",
+      "family": "E",
+      "index": 65,
+      "name": "Riccati",
+      "domain": "Differential equations"
+    },
+    {
+      "id": "E66",
+      "family": "E",
+      "index": 66,
+      "name": "A nonlinear autonomous equation",
+      "domain": "Differential equations"
+    },
+    {
+      "id": "E67",
+      "family": "E",
+      "index": 67,
+      "name": "A forced Euler-Cauchy equation",
+      "domain": "Differential equations"
+    },
+    {
+      "id": "E68",
+      "family": "E",
+      "index": 68,
+      "name": "Bernoulli",
+      "domain": "Differential equations"
+    },
+    {
+      "id": "E69",
+      "family": "E",
+      "index": 69,
+      "name": "An exponential solution (Kovacic)",
+      "domain": "Differential equations"
+    },
+    {
+      "id": "E70",
+      "family": "E",
+      "index": 70,
+      "name": "A forced initial-value problem",
+      "domain": "Differential equations"
+    },
+    {
+      "id": "E71",
+      "family": "E",
+      "index": 71,
+      "name": "A Riccati equation with Airy solutions",
+      "domain": "Differential equations"
+    },
+    {
+      "id": "E72",
+      "family": "E",
+      "index": 72,
+      "name": "A pendulum released from rest",
+      "domain": "Differential equations"
+    },
+    {
+      "id": "E73",
+      "family": "E",
+      "index": 73,
+      "name": "Duffing's oscillator from rest",
+      "domain": "Differential equations"
+    },
+    {
+      "id": "E74",
+      "family": "E",
+      "index": 74,
+      "name": "A Jordan block",
+      "domain": "Differential equations"
+    },
+    {
+      "id": "E75",
+      "family": "E",
+      "index": 75,
+      "name": "The transport equation",
+      "domain": "Differential equations"
+    },
+    {
+      "id": "E76",
+      "family": "E",
+      "index": 76,
+      "name": "The heat equation",
+      "domain": "Differential equations"
+    },
+    {
+      "id": "E77",
+      "family": "E",
+      "index": 77,
+      "name": "Symbolic eigenvalues",
+      "domain": "Linear algebra"
+    },
+    {
+      "id": "E78",
+      "family": "E",
+      "index": 78,
+      "name": "A Jordan form",
+      "domain": "Linear algebra"
+    },
+    {
+      "id": "E79",
+      "family": "E",
+      "index": 79,
+      "name": "A matrix exponential",
+      "domain": "Linear algebra"
+    },
+    {
+      "id": "E80",
+      "family": "E",
+      "index": 80,
+      "name": "A Vandermonde determinant",
+      "domain": "Linear algebra"
+    },
+    {
+      "id": "E81",
+      "family": "E",
+      "index": 81,
+      "name": "A Smith normal form",
+      "domain": "Linear algebra"
+    },
+    {
+      "id": "E82",
+      "family": "E",
+      "index": 82,
+      "name": "The Fermat number F7",
+      "domain": "Number theory"
+    },
+    {
+      "id": "E83",
+      "family": "E",
+      "index": 83,
+      "name": "A Mersenne prime",
+      "domain": "Number theory"
+    },
+    {
+      "id": "E84",
+      "family": "E",
+      "index": 84,
+      "name": "A discrete logarithm",
+      "domain": "Number theory"
+    },
+    {
+      "id": "E85",
+      "family": "E",
+      "index": 85,
+      "name": "Pell's equation",
+      "domain": "Number theory"
+    },
+    {
+      "id": "E86",
+      "family": "E",
+      "index": 86,
+      "name": "A periodic continued fraction",
+      "domain": "Number theory"
+    },
+    {
+      "id": "E87",
+      "family": "E",
+      "index": 87,
+      "name": "Partitions",
+      "domain": "Number theory"
+    },
+    {
+      "id": "E88",
+      "family": "E",
+      "index": 88,
+      "name": "A Laplace transform",
+      "domain": "Transforms and special functions"
+    },
+    {
+      "id": "E89",
+      "family": "E",
+      "index": 89,
+      "name": "An inverse Laplace transform",
+      "domain": "Transforms and special functions"
+    },
+    {
+      "id": "E90",
+      "family": "E",
+      "index": 90,
+      "name": "A delayed step",
+      "domain": "Transforms and special functions"
+    },
+    {
+      "id": "E91",
+      "family": "E",
+      "index": 91,
+      "name": "The series of Lambert's W",
+      "domain": "Transforms and special functions"
+    },
+    {
+      "id": "E92",
+      "family": "E",
+      "index": 92,
+      "name": "A hypergeometric function",
+      "domain": "Transforms and special functions"
+    },
+    {
+      "id": "E93",
+      "family": "E",
+      "index": 93,
+      "name": "Gamma's reflection formula",
+      "domain": "Transforms and special functions"
+    },
+    {
+      "id": "E94",
+      "family": "E",
+      "index": 94,
+      "name": "The sine integral's Laplace transform",
+      "domain": "Transforms and special functions"
+    },
+    {
+      "id": "E95",
+      "family": "E",
+      "index": 95,
+      "name": "An inverse Laplace transform to a Bessel function",
+      "domain": "Transforms and special functions"
+    },
+    {
+      "id": "E96",
+      "family": "E",
+      "index": 96,
+      "name": "A polylogarithm value",
+      "domain": "Transforms and special functions"
+    },
+    {
+      "id": "E97",
+      "family": "E",
+      "index": 97,
+      "name": "A stability region",
+      "domain": "Control"
+    },
+    {
+      "id": "E98",
+      "family": "E",
+      "index": 98,
+      "name": "A Lyapunov equation",
+      "domain": "Control"
+    },
+    {
+      "id": "E99",
+      "family": "E",
+      "index": 99,
+      "name": "A Riccati equation (LQR)",
+      "domain": "Control"
+    },
+    {
+      "id": "E100",
+      "family": "E",
+      "index": 100,
+      "name": "The unicycle's Lie algebra rank",
+      "domain": "Control"
+    },
+    {
+      "id": "E101",
+      "family": "E",
+      "index": 101,
+      "name": "A center manifold",
+      "domain": "Control"
+    },
+    {
+      "id": "E102",
+      "family": "E",
+      "index": 102,
+      "name": "A sum-of-squares certificate",
+      "domain": "Control"
+    },
+    {
+      "id": "E103",
+      "family": "E",
+      "index": 103,
+      "name": "Motzkin's polynomial",
+      "domain": "Control"
+    },
+    {
+      "id": "E104",
+      "family": "E",
+      "index": 104,
+      "name": "Jacobian: Brusselator N=10 (build)",
+      "domain": "Model to Jacobian"
+    },
+    {
+      "id": "E105",
+      "family": "E",
+      "index": 105,
+      "name": "Jacobian: Brusselator N=50 (build)",
+      "domain": "Model to Jacobian"
+    },
+    {
+      "id": "E106",
+      "family": "E",
+      "index": 106,
+      "name": "Jacobian: Brusselator N=10 (evaluate 1000 points)",
+      "domain": "Model to Jacobian"
+    },
+    {
+      "id": "E107",
+      "family": "E",
+      "index": 107,
+      "name": "Jacobian: Brusselator N=50 (evaluate 1000 points)",
+      "domain": "Model to Jacobian"
+    },
+    {
+      "id": "E108",
+      "family": "E",
+      "index": 108,
+      "name": "Zero identity: nested square root",
+      "domain": "Simplification and algebraic numbers"
+    },
+    {
+      "id": "E109",
+      "family": "E",
+      "index": 109,
+      "name": "Zero identity: nested cube root",
+      "domain": "Simplification and algebraic numbers"
+    },
+    {
+      "id": "E110",
+      "family": "E",
+      "index": 110,
+      "name": "Zero identity: logarithms on positive reals",
+      "domain": "Simplification and algebraic numbers"
+    },
+    {
+      "id": "E111",
+      "family": "E",
+      "index": 111,
+      "name": "Zero identity: exponential of a logarithm",
+      "domain": "Simplification and algebraic numbers"
+    },
+    {
+      "id": "E112",
+      "family": "E",
+      "index": 112,
+      "name": "Zero identity: sine at pi over six",
+      "domain": "Simplification and algebraic numbers"
+    },
+    {
+      "id": "E113",
+      "family": "E",
+      "index": 113,
+      "name": "Nonzero control: rational residual",
+      "domain": "Simplification and algebraic numbers"
+    },
+    {
+      "id": "E114",
+      "family": "E",
+      "index": 114,
+      "name": "Nonzero control: near integer",
+      "domain": "Simplification and algebraic numbers"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+[
+  {
+    "id": "C1",
+    "case": "Int64 2^31-1 (prime)",
+    "operation": "FactorInteger",
+    "source": "2147483647",
+    "operand": {
+      "num": "2147483647"
+    }
+  },
+  {
+    "id": "C2",
+    "case": "Int64 600851475143",
+    "operation": "FactorInteger",
+    "source": "600851475143",
+    "operand": {
+      "num": "600851475143"
+    }
+  },
+  {
+    "id": "C3",
+    "case": "Int64 1234567890123456789",
+    "operation": "FactorInteger",
+    "source": "1234567890123456789",
+    "operand": {
+      "num": "1234567890123456789"
+    }
+  },
+  {
+    "id": "C4",
+    "case": "Int64 2^63-1",
+    "operation": "FactorInteger",
+    "source": "9223372036854775807",
+    "operand": {
+      "num": "9223372036854775807"
+    }
+  },
+  {
+    "id": "C5",
+    "case": "Int64 10^18+9 (prime)",
+    "operation": "FactorInteger",
+    "source": "1000000000000000009",
+    "operand": {
+      "num": "1000000000000000009"
+    }
+  },
+  {
+    "id": "C6",
+    "case": "smooth 2^40 3^20 5^10",
+    "operation": "FactorInteger",
+    "source": "37439062426244874240000000000",
+    "operand": {
+      "num": "37439062426244874240000000000"
+    }
+  },
+  {
+    "id": "C7",
+    "case": "smooth 30# primorial",
+    "operation": "FactorInteger",
+    "source": "31610054640417607788145206291543662493274686990",
+    "operand": {
+      "num": "31610054640417607788145206291543662493274686990"
+    }
+  },
+  {
+    "id": "C8",
+    "case": "smooth 20!^2",
+    "operation": "FactorInteger",
+    "source": "5919012181389927685417441689600000000",
+    "operand": {
+      "num": "5919012181389927685417441689600000000"
+    }
+  },
+  {
+    "id": "C9",
+    "case": "semiprime 20 digits",
+    "operation": "FactorInteger",
+    "source": "21000249622672311701",
+    "operand": {
+      "num": "21000249622672311701"
+    }
+  },
+  {
+    "id": "C10",
+    "case": "semiprime 30 digits",
+    "operation": "FactorInteger",
+    "source": "210000000024964400000672351479",
+    "operand": {
+      "num": "210000000024964400000672351479"
+    }
+  },
+  {
+    "id": "C11",
+    "case": "semiprime 40 digits",
+    "operation": "FactorInteger",
+    "source": "2100000000000002494400000000000670898939",
+    "operand": {
+      "num": "2100000000000002494400000000000670898939"
+    }
+  },
+  {
+    "id": "C12",
+    "case": "semiprime 50 digits",
+    "operation": "FactorInteger",
+    "source": "21000000000000000000249532000000000000000671787807",
+    "operand": {
+      "num": "21000000000000000000249532000000000000000671787807"
+    }
+  },
+  {
+    "id": "C13",
+    "case": "semiprime 60 digits",
+    "operation": "FactorInteger",
+    "source": "632459103267572196107100983820469021721602147490918660274601",
+    "operand": {
+      "num": "632459103267572196107100983820469021721602147490918660274601"
+    }
+  }
+]

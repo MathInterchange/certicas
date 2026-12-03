@@ -1,0 +1,13 @@
+{"case":"G7","method":"forward sparse F4, original variable priority","sourceCharacteristic":0,"prime":1073741827,"termBudget":24000000,"stop":"Buchberger term-operation budget exhausted","elapsedMs":9596}
+{"case":"G8","method":"forward sparse F4, original variable priority","sourceCharacteristic":1073741827,"prime":1073741827,"termBudget":24000000,"stop":"Buchberger term-operation budget exhausted","elapsedMs":9914}
+{"case":"G9","method":"forward sparse F4, original variable priority","sourceCharacteristic":0,"prime":1073741827,"termBudget":24000000,"stop":"Buchberger term-operation budget exhausted","elapsedMs":11389}
+{"case":"G10","method":"forward sparse F4, original variable priority","sourceCharacteristic":1073741827,"prime":1073741827,"termBudget":24000000,"stop":"Buchberger term-operation budget exhausted","elapsedMs":10761}
+{"case":"G17","method":"forward sparse F4, original variable priority","sourceCharacteristic":0,"prime":1073741827,"termBudget":24000000,"stop":"Buchberger term-operation budget exhausted","elapsedMs":9363}
+{"case":"G18","method":"forward sparse F4, original variable priority","sourceCharacteristic":1073741827,"prime":1073741827,"termBudget":24000000,"stop":"Buchberger term-operation budget exhausted","elapsedMs":9408}
+{"case":"G21","method":"forward sparse F4, original variable priority","sourceCharacteristic":0,"prime":1073741827,"termBudget":24000000,"stop":"Buchberger term-operation budget exhausted","elapsedMs":13120}
+{"case":"G22","method":"forward sparse F4, original variable priority","sourceCharacteristic":1073741827,"prime":1073741827,"termBudget":24000000,"stop":"Buchberger term-operation budget exhausted","elapsedMs":12070}
+{"case":"G33","method":"forward sparse F4, original variable priority","sourceCharacteristic":0,"prime":1073741827,"termBudget":24000000,"stop":"Buchberger term-operation budget exhausted","elapsedMs":11917}
+{"case":"G34","method":"forward sparse F4, original variable priority","sourceCharacteristic":0,"prime":1073741827,"termBudget":24000000,"stop":"Buchberger term-operation budget exhausted","elapsedMs":13344}
+{"case":"G35","method":"forward sparse F4, original variable priority","sourceCharacteristic":0,"prime":1073741827,"termBudget":24000000,"stop":"Buchberger term-operation budget exhausted","elapsedMs":11724}
+{"case":"G36","method":"forward sparse F4, original variable priority","sourceCharacteristic":0,"prime":1073741827,"termBudget":24000000,"stop":"Buchberger term-operation budget exhausted","elapsedMs":15340}
+{"case":"G37","method":"forward sparse F4, original variable priority","sourceCharacteristic":0,"prime":1073741827,"termBudget":24000000,"stop":"Buchberger term-operation budget exhausted","elapsedMs":15437}
