@@ -32,7 +32,10 @@ import { checkedLimit } from "./limits.ts";
 import { specialValues } from "./special-values.ts";
 import { analyticSeries } from "./analytic-series.ts";
 import { inverseLaplace } from "./inverse-laplace.ts";
-import { rationalInverseLaplace } from "./rational-laplace.ts";
+import {
+  rationalForwardLaplace,
+  rationalInverseLaplace,
+} from "./rational-laplace.ts";
 import { forwardLaplace } from "./laplace.ts";
 import { exactSeries } from "./exact-series.ts";
 import { restOscillator } from "./rest-oscillator.ts";
@@ -192,6 +195,7 @@ export function checkedRequest(input) {
         lieRank(source) ??
         checkedLimit(source) ??
         forwardLaplace(source) ??
+        rationalForwardLaplace(source) ??
         constructibleCosine(source) ??
         angleIdentity(source) ??
         nearInteger(source) ??

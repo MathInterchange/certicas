@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- General forward unilateral Laplace transform for any combination of `t^j e^(at)` times `cos`, `sin`, `cosh`, `sinh` of `ωt` (ω rational or `√e`) and Dirac terms at 0. The result is a rational function with its half-plane of absolute convergence, proven only when the stated half-plane is exact.
+
 - General unilateral Z-transform in both directions. Forward: sums of Kronecker deltas, `n^j a^n` and `n^j ρ^n cos(nθ)`, `n^j ρ^n sin(nθ)` give a rational function with its region `|z| > R`. Inverse: rational functions whose denominator splits over ℚ into linear factors and quadratic factors with complex roots, with any multiplicity; angles are written as multiples of π when the cosine is known, otherwise with `Arccos`. Each result is checked by transforming the sequence exactly and comparing over ℚ(z).
 - The Laplace distribution convention in traces now also cites the published OpenSymbolicRules draft (Specification e7abe3d, `docs/distributions-profile.md`).
 

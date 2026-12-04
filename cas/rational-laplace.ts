@@ -34,6 +34,7 @@ import {
   factorDenominator,
   factorial,
   factorsOf,
+  fractionFormula,
   fractionOf,
   inverse,
   isZero,
@@ -286,6 +287,82 @@ function branch(v: unknown, t: string): Formula | undefined {
   return v[4] as Formula;
 }
 
+/** Exact transform of a list of regular modes, with the bounds of Re(s). */
+function transformModes(
+  list: Formula[],
+  t: string,
+): { total: Fraction; bounds: Formula[]; modes: number } | undefined {
+  let total: Fraction = { n: [zero], d: [one] };
+  let rationalBound: Rational | undefined;
+  const bounds: Formula[] = [];
+  for (const term of list) {
+    const f = termTransform(term, t);
+    if (!f) return;
+    total = sum(total, f);
+    // Each mode is absolutely integrable against e^(−st) for Re(s) beyond
+    // its growth rate: a for e^(at) modes, a + ω for hyperbolic ones.
+    let inner: Formula = term;
+    while (node(inner, "Negate", 1)) inner = inner[1];
+    const p = parseTerm(inner, t)!;
+    const hyperbolic = p.wave?.head.endsWith("h");
+    // A rational bound is kept as a single maximum; a bound a + √e from a
+    // hyperbolic mode with an irrational frequency is listed on its own.
+    const w = hyperbolic ? sqrtOf(p.wave!.square)! : undefined;
+    if (!w || w.rational) {
+      const b = w ? plus(p.a, w.rational!) : p.a;
+      const greater = (x: Rational, y: Rational) => x[0] * y[1] > y[0] * x[1];
+      if (!rationalBound || greater(b, rationalBound)) rationalBound = b;
+    } else {
+      const bound: Formula = p.a[0] ? ["Add", literal(p.a)!, w.formula] : w.formula;
+      if (!bounds.some((x) => same(x, bound))) bounds.push(bound);
+    }
+  }
+  if (rationalBound) bounds.unshift(literal(rationalBound)!);
+  return { total, bounds, modes: list.length };
+}
+
+/** A Dirac term c·δ^(k)_0, with c rational. */
+function mass(term: Formula): [number, Rational] | undefined {
+  let sign: Rational = one;
+  while (node(term, "Negate", 1)) {
+    sign = negative(sign);
+    term = term[1];
+  }
+  let c: Rational = sign,
+    k: number | undefined;
+  for (const f of factorsOf(term)) {
+    const q = constantOf(f);
+    if (q) c = times(c, q);
+    else if (
+      node(f, "Dirac", 2) &&
+      f[2] === 0 &&
+      typeof f[1] === "number" &&
+      Number.isInteger(f[1]) &&
+      f[1] >= 0 &&
+      f[1] <= 2 * maximumDegree &&
+      k === undefined
+    )
+      k = f[1];
+    else return;
+  }
+  return k === undefined ? undefined : [k, c];
+}
+const diracArtifact = (masses: number) => ({
+  lowerLimit: "0-",
+  rule: "L{δ^(k)_0} = s^k",
+  derivation: "⟨δ^(k)_0, φ⟩ = (−1)^k φ^(k)(0) with φ(t) = e^(−st)",
+  heads: "provisional OpenSymbolicRules distributions profile: [\"Dirac\", k, a]",
+  osrRule: null,
+  osrDocument:
+    "OpenSymbolicRules Specification e7abe3d, docs/distributions-profile.md (draft, rules unproved)",
+  terms: masses,
+});
+const halfPlane = (s: string, bounds: Formula[]): Formula => [
+  "Greater",
+  ["Real", s],
+  bounds.length === 1 ? bounds[0] : ["Max", ...bounds],
+];
+
 export function rationalInverseLaplace(source: Record<string, unknown>) {
   if (
     !node(source.command, "InverseLaplaceTransform", 3) ||
@@ -355,68 +432,12 @@ export function rationalInverseLaplace(source: Record<string, unknown>) {
   const value: Formula = pieces.length === 1 ? pieces[0] : ["Add", ...pieces];
   const domains = { [s]: "complex", [t]: "real" };
 
-  // Regular causal part: exact transform of every submitted mode.
-  function regular(v: Formula):
-    | { total: Fraction; bounds: Formula[]; modes: number }
-    | Verdict {
+  function regular(v: Formula) {
     const b = branch(v, t);
     if (b === undefined) return open("causal_time_support");
     const list = terms(b);
     if (!list?.length || list.length > 64) return open("transformable_time_modes");
-    let total: Fraction = { n: [zero], d: [one] };
-    let rationalBound: Rational | undefined;
-    const bounds: Formula[] = [];
-    for (const term of list) {
-      const f = termTransform(term, t);
-      if (!f) return open("transformable_time_modes");
-      total = sum(total, f);
-      // Each mode is absolutely integrable against e^(−st) for Re(s) beyond
-      // its growth rate: a for e^(at) modes, a + ω for hyperbolic ones.
-      let inner: Formula = term;
-      while (node(inner, "Negate", 1)) inner = inner[1];
-      const p = parseTerm(inner, t)!;
-      const hyperbolic = p.wave?.head.endsWith("h");
-      // A rational bound is kept as a single maximum; a bound a + √e from a
-      // hyperbolic mode with an irrational frequency is listed on its own.
-      const w = hyperbolic ? sqrtOf(p.wave!.square)! : undefined;
-      if (!w || w.rational) {
-        const b = w ? plus(p.a, w.rational!) : p.a;
-        const greater = (x: Rational, y: Rational) => x[0] * y[1] > y[0] * x[1];
-        if (!rationalBound || greater(b, rationalBound)) rationalBound = b;
-      } else {
-        const bound: Formula = p.a[0] ? ["Add", literal(p.a)!, w.formula] : w.formula;
-        if (!bounds.some((x) => same(x, bound))) bounds.push(bound);
-      }
-    }
-    if (rationalBound) bounds.unshift(literal(rationalBound)!);
-    return { total, bounds, modes: list.length };
-  }
-
-  // A Dirac term c·δ^(k)_0, with c rational.
-  function mass(term: Formula): [number, Rational] | undefined {
-    let sign: Rational = one;
-    while (node(term, "Negate", 1)) {
-      sign = negative(sign);
-      term = term[1];
-    }
-    let c: Rational = sign,
-      k: number | undefined;
-    for (const f of factorsOf(term)) {
-      const q = constantOf(f);
-      if (q) c = times(c, q);
-      else if (
-        node(f, "Dirac", 2) &&
-        f[2] === 0 &&
-        typeof f[1] === "number" &&
-        Number.isInteger(f[1]) &&
-        f[1] >= 0 &&
-        f[1] <= 2 * maximumDegree &&
-        k === undefined
-      )
-        k = f[1];
-      else return;
-    }
-    return k === undefined ? undefined : [k, c];
+    return transformModes(list, t) ?? open("transformable_time_modes");
   }
 
   function assess(v: unknown): Verdict {
@@ -464,25 +485,108 @@ export function rationalInverseLaplace(source: Record<string, unknown>) {
       artifact: {
         convention: "unilateral",
         support: ["GreaterEqual", t, 0],
-        absoluteConvergence: causal
-          ? ["Greater", ["Real", s], bounds.length === 1 ? bounds[0] : ["Max", ...bounds]]
-          : "True",
+        absoluteConvergence: causal ? halfPlane(s, bounds) : "True",
         modes,
-        ...(masses
-          ? {
-              distributions: {
-                lowerLimit: "0-",
-                rule: "L{δ^(k)_0} = s^k",
-                derivation: "⟨δ^(k)_0, φ⟩ = (−1)^k φ^(k)(0) with φ(t) = e^(−st)",
-                heads: "provisional OpenSymbolicRules distributions profile: [\"Dirac\", k, a]",
-                osrRule: null,
-                osrDocument:
-                  "OpenSymbolicRules Specification e7abe3d, docs/distributions-profile.md (draft, rules unproved)",
-                terms: masses,
-              },
-            }
-          : {}),
+        ...(masses ? { distributions: diracArtifact(masses) } : {}),
         method: "exact transform of every submitted term, compared over Q(s)",
+      },
+    };
+  }
+  return { value, assess, domains };
+}
+
+/**
+ * Forward unilateral Laplace transform of a combination of Dirac terms at 0
+ * and modes t^j e^(at)·{1, cos, sin, cosh, sinh}(ωt). The result is the
+ * rational function with its half-plane of absolute convergence; the checker
+ * recomputes the exact transform and compares over Q(s).
+ */
+export function rationalForwardLaplace(source: Record<string, unknown>) {
+  if (
+    !node(source.command, "LaplaceTransform", 3) ||
+    Object.keys(source).some(
+      (k) => !["command", "domains", "premises", "convention"].includes(k),
+    ) ||
+    (source.convention !== undefined && source.convention !== "unilateral") ||
+    (source.premises !== undefined && !same(source.premises, []))
+  )
+    return;
+  const [, input, t0, s0] = source.command as readonly [string, Formula, unknown, unknown];
+  if (
+    typeof s0 !== "string" ||
+    typeof t0 !== "string" ||
+    s0 === t0 ||
+    ![s0, t0].every((v) => /^[a-z][a-z0-9]*$/.test(v))
+  )
+    return;
+  const s: string = s0,
+    t: string = t0;
+  if (
+    source.domains !== undefined &&
+    (!source.domains ||
+      typeof source.domains !== "object" ||
+      Array.isArray(source.domains) ||
+      Object.entries(source.domains).some(
+        ([v, d]) => !((v === s && d === "complex") || (v === t && d === "real")),
+      ))
+  )
+    return;
+  // A causal Which(t<0, 0, True, f) and a plain f have the same transform.
+  const f = translate(input);
+  const body = branch(f, t) ?? f;
+  const list = terms(body);
+  if (!list?.length || list.length > 64) return;
+  const masses: [number, Rational][] = [],
+    modes: Formula[] = [];
+  for (const term of list) {
+    const m = mass(term);
+    if (m) masses.push(m);
+    else modes.push(term);
+  }
+  const regularPart = modes.length ? transformModes(modes, t) : undefined;
+  if (modes.length && !regularPart) return;
+  let F: Fraction = regularPart?.total ?? { n: [zero], d: [one] };
+  for (const [k, c] of masses)
+    F = sum(F, { n: [...Array(k).fill(zero), c] as Polynomial, d: [one] });
+  if (isZero(F.n)) return;
+  const formula = fractionFormula(F, s);
+  if (formula === undefined) return;
+  const condition = regularPart ? halfPlane(s, regularPart.bounds) : undefined;
+  const value: Formula = condition
+    ? ["ConditionalExpression", formula, condition]
+    : formula;
+  const domains = { [s]: "complex", [t]: "real" };
+  function assess(candidate: unknown): Verdict {
+    let c = translate(candidate as Formula);
+    if (condition) {
+      if (!node(c, "ConditionalExpression", 2) || !same(c[2], translate(condition)))
+        return open(
+          "laplace_half_plane",
+          "State the transform with its exact half-plane of absolute convergence.",
+        );
+      c = c[1] as Formula;
+    }
+    const G = fractionOf(c, s);
+    if (!G || !sameFraction(G, F))
+      return open(
+        "forward_transform_identity",
+        "The submitted rational function differs from the exact transform of the input.",
+      );
+    return {
+      status: "proven",
+      reason:
+        (masses.length
+          ? "Each Dirac term c·δ^(k) at 0 transforms to c·s^k (lower limit 0⁻). "
+          : "") +
+        (modes.length
+          ? "Each mode t^j e^(at), possibly times cos, sin, cosh or sinh of ωt, has an exact unilateral transform, absolutely convergent on the stated half-plane. "
+          : "") +
+        "Their sum, reduced over Q, equals the submitted rational function.",
+      artifact: {
+        convention: "unilateral",
+        absoluteConvergence: condition ?? "True",
+        ...(masses.length ? { distributions: diracArtifact(masses.length) } : {}),
+        method: "exact transform of every input term, compared over Q(s)",
       },
     };
   }

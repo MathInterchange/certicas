@@ -1,7 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { checkedRequest } from "./checked-request.mjs";
-import { rationalInverseLaplace } from "./rational-laplace.ts";
+import {
+  rationalForwardLaplace,
+  rationalInverseLaplace,
+} from "./rational-laplace.ts";
 
 const pow = (a, n) => ["Power", a, n],
   add = (...a) => ["Add", ...a],
@@ -138,4 +141,44 @@ test("the dispatcher falls back to the general method with the same relation", (
   assert.equal(study.relation, "has_unilateral_laplace_transform");
   assert.equal(study.assess(study.value).status, "proven");
   assert.deepEqual(study.domains, { s: "complex", t: "real" });
+});
+
+test("forward transforms of modes and Dirac terms state their half-plane", () => {
+  const forward = (f) =>
+    rationalForwardLaplace({ command: ["LaplaceTransform", f, "t", "s"] });
+  const damped = forward(
+    mul(pow("t", 2), ["Exp", ["Negate", "t"]], ["Sin", mul(3, "t")]),
+  );
+  assert.equal(damped.assess(damped.value).status, "proven");
+  assert.deepEqual(damped.value[2], ["Greater", ["Real", "s"], -1]);
+  // The same rational function without, or with a wrong, half-plane stays open.
+  assert.notEqual(damped.assess(damped.value[1]).status, "proven");
+  assert.notEqual(
+    damped.assess(["ConditionalExpression", damped.value[1], ["Greater", ["Real", "s"], 0]]).status,
+    "proven",
+  );
+  assert.notEqual(
+    damped.assess(["ConditionalExpression", div(1, "s"), damped.value[2]]).status,
+    "proven",
+  );
+  // δ − sin t and its inverse agree; a pure Dirac input converges everywhere.
+  const mixed = forward(["Add", ["Dirac", 0, 0], mul(-1, ["Sin", "t"])]);
+  assert.equal(mixed.assess(mixed.value).status, "proven");
+  assert.equal(mixed.assess(mixed.value).artifact.distributions.lowerLimit, "0-");
+  const derivative = forward(mul(3, ["Dirac", 1, 0]));
+  assert.deepEqual(derivative.value, ["Multiply", 3, "s"]);
+  assert.equal(derivative.assess(derivative.value).artifact.absoluteConvergence, "True");
+  const hyperbolic = forward(["Cosh", mul(["Sqrt", 3], "t")]);
+  assert.deepEqual(hyperbolic.value[2], ["Greater", ["Real", "s"], ["Sqrt", 3]]);
+  // A causal Which form has the same transform; non-modes are left to other methods.
+  const causal = forward(["Which", ["Less", "t", 0], 0, "True", ["Exp", "t"]]);
+  assert.equal(causal.assess(["ConditionalExpression", div(1, ["Subtract", "s", 1]), ["Greater", ["Real", "s"], 1]]).status, "proven");
+  assert.equal(forward(["Sqrt", "t"]), undefined);
+  assert.equal(
+    rationalForwardLaplace({
+      command: ["LaplaceTransform", ["Exp", "t"], "t", "s"],
+      premises: [["Greater", ["Real", "s"], 2]],
+    }),
+    undefined,
+  );
 });
