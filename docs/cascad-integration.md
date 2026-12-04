@@ -24,8 +24,16 @@ MathJSON input and output are JSON data. Safe integer literals and exact quotien
 | Operation | Input | Relation |
 | --- | --- | --- |
 | `compute` | `["Expand",expr]` or `["Simplify",expr]` on supported real expressions. `["FactorInteger",n]` and the Mersenne `["IsPrime",n]` path take closed inputs with `domains:{}`. | `defined_and_equal` |
+| `compute` | `["LaplaceTransform",f,t,s]` with `t:"R"`, `s:"C"`. The result is valid on its half-plane of convergence, stated as a `ConditionalExpression` unless a premise such as `["GreaterEqual",["Real","s"],0]` already restricts `s`. | `defined_and_equal` |
+| `compute` | `["InverseLaplaceTransform",F,s,t]` with `t:"R"`, `s:"C"`. The causal result is checked by transforming it back. | `has_unilateral_laplace_transform` |
+| `compute` | `["ZTransform",f,n,z]` with `n:"Z"`, `z:"C"`, for polynomial sequences. | `has_unilateral_z_transform` |
+| `compute` | `["Series",f,x,0,n]`, Taylor jets of exponential and circular functions of a linear argument, up to order 16. | `taylor_expansion` |
+| `compute` | `["PartialFraction",f,"x"]` for simple poles, and `["GroebnerBasis",["List",…],["List",…]]` over ℚ. | `defined_and_equal`, `reduced_groebner_basis_of_ideal` |
+| `compute` | `["Solve",equation,x]` on a real variable, and `["Limit",["Function",f,x],point]` on a real variable. | `complete_solution_set`, `defined_and_equal` |
 | `differentiate` | A smooth real expression or a supported special function. Supply the real coordinate as `variable`. The trace checks the value against `D(input,variable)`. | `defined_and_equal` |
 | `integrate` | An integrand in the real variable `x` with optional declared real or integer parameters. | `derivative_equals_input` |
+
+These operations expose methods that already exist in the kernel, and each covers a limited class of inputs. Outside it the request resolves to an `unsupported` error rather than an unchecked answer. A transform is unilateral. Taylor jets, partial fractions and Groebner bases are checked on C, which also covers a real variable; the trace then records the variable in C. Integer and complex declarations are accepted only where the method checks them, so a limit over an integer variable is refused.
 
 Render the mathematical assessment from the trace. In the example, removing the nonzero premise gives the same candidate and an `unchecked` assessment with the missing condition in `remaining[].description.params.condition`. The adapter matches declared premises by their exact MathJSON. Its receipt records the inputs sent to the proposer. An unsupported request resolves to a structured error. The API types and the public trace format are available separately. [API declarations](../browser/index.d.ts) · [step-trace](https://github.com/MathInterchange/step-trace)
 

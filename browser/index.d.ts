@@ -1,12 +1,20 @@
 export type MathJSON =
   number | string | { num: string } | readonly [string, ...MathJSON[]];
 export interface Context {
-  domains: Readonly<Record<string, "R" | "Z">>;
+  domains: Readonly<Record<string, "R" | "Z" | "C">>;
   premises: readonly MathJSON[];
   settings: Record<string, never>;
 }
+/** Relations a `compute` request may ask the kernel to check. */
+export type ComputeRelation =
+  | "defined_and_equal"
+  | "taylor_expansion"
+  | "has_unilateral_laplace_transform"
+  | "has_unilateral_z_transform"
+  | "complete_solution_set"
+  | "reduced_groebner_basis_of_ideal";
 export type Request = { context: Context; input: MathJSON } & (
-  | { operation: "compute"; relation: "defined_and_equal" }
+  | { operation: "compute"; relation: ComputeRelation }
   | {
       operation: "differentiate";
       variable: string;
