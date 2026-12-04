@@ -8,9 +8,9 @@ for (const [arity, heads] of [
   ],
   [
     2,
-    "Subtract Divide Rational Power Polygamma EllipticE EllipticF RootSum Function ExpIntegralE Gamma HurwitzZeta PolyLog FormalDerivativeAt Equal NotEqual Less Greater LessEqual GreaterEqual Element HolomorphicExpression PartialFraction GroebnerBasis Solve Limit",
+    "Subtract Divide Rational Power Polygamma EllipticE EllipticF RootSum Function ExpIntegralE Gamma HurwitzZeta PolyLog FormalDerivativeAt Equal NotEqual Less Greater LessEqual GreaterEqual Element HolomorphicExpression PartialFraction GroebnerBasis Solve Limit KroneckerDelta",
   ],
-  [3, "HypergeometricPFQ LaplaceTransform InverseLaplaceTransform ZTransform"],
+  [3, "HypergeometricPFQ LaplaceTransform InverseLaplaceTransform ZTransform InverseZTransform"],
   [4, "Series"],
 ])
   for (const head of heads.split(" ")) argumentsByHead.set(head, arity);

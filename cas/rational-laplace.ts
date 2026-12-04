@@ -10,68 +10,51 @@
 // compares the sum with the input as rational functions.
 import type { Formula } from "./logarithmic.ts";
 import { literal } from "./logarithmic.ts";
-import { SparseRing, type SparsePolynomial } from "./sparse.ts";
+import { SparseRing } from "./sparse.ts";
 import { expand } from "./polynomial-primitive.ts";
 import { translate } from "./normalize-mathjson.mjs";
 import { rationalSquareRoot } from "../prototypes/polynomial-factorization/rings.ts";
 import {
   add,
-  format,
-  gcdPoly,
   multiply,
   one,
   plus,
   quotientRemainder,
-  rational,
   times,
   zero,
   type Polynomial,
   type Rational,
 } from "../prototypes/polynomial-factorization/polynomial.ts";
 import type { Verdict } from "./trace.ts";
+import {
+  binomial,
+  constantOf,
+  degree,
+  divides,
+  factorDenominator,
+  factorial,
+  factorsOf,
+  fractionOf,
+  inverse,
+  isZero,
+  maximumDegree,
+  negative,
+  node,
+  overSqrt,
+  power,
+  product,
+  rationalPower,
+  same,
+  sameFraction,
+  scalePoly,
+  solve,
+  sqrtOf,
+  sum,
+  terms,
+  type Fraction,
+  type Factor,
+} from "./rational-functions.ts";
 
-const maximumDegree = 12;
-const node = (
-  v: unknown,
-  h: string,
-  n?: number,
-): v is readonly [string, ...Formula[]] =>
-  Array.isArray(v) && v[0] === h && (n === undefined || v.length === n + 1);
-const same = (a: unknown, b: unknown) =>
-  JSON.stringify(a) === JSON.stringify(b);
-const negative = ([a, b]: Rational): Rational => [-a, b];
-const inverse = ([a, b]: Rational): Rational => rational(b, a);
-const isZero = (p: Polynomial) => p.length === 1 && !p[0][0];
-const degree = (p: Polynomial) => (isZero(p) ? -1 : p.length - 1);
-const scalePoly = (p: Polynomial, c: Rational) =>
-  isZero(p) ? p : p.map((x) => times(x, c));
-const power = (p: Polynomial, n: number) => {
-  let r: Polynomial = [one];
-  for (let i = 0; i < n; i++) r = multiply(r, p);
-  return r;
-};
-function binomial(n: number, k: number) {
-  let r = 1n;
-  for (let i = 1; i <= k; i++) r = (r * BigInt(n - k + i)) / BigInt(i);
-  return r;
-}
-function factorial(n: number) {
-  let r = 1n;
-  for (let i = 2; i <= n; i++) r *= BigInt(i);
-  return r;
-}
-function monic(p: Polynomial) {
-  return scalePoly(p, inverse(p.at(-1)!));
-}
-function dense(p: SparsePolynomial): Polynomial {
-  const out: Rational[] = [zero];
-  for (const [[e], c] of p.terms) {
-    while (out.length <= e) out.push(zero);
-    out[e] = c;
-  }
-  while (out.length > 1 && !out.at(-1)![0]) out.pop();
-  return out;
-}
 const open = (id: string, reason?: string): Verdict => ({
   status: "unchecked",
   open: [id],
@@ -80,245 +63,17 @@ const open = (id: string, reason?: string): Verdict => ({
     "The submitted inverse has an open support or forward-transform obligation.",
 });
 
-// --- Rational functions of s -------------------------------------------------
-
-type Fraction = { n: Polynomial; d: Polynomial };
-function reduce({ n, d }: Fraction): Fraction {
-  if (isZero(n)) return { n: [zero], d: [one] };
-  const g = gcdPoly(n, d);
-  if (degree(g) > 0) {
-    n = quotientRemainder(n, g).quotient;
-    d = quotientRemainder(d, g).quotient;
-  }
-  const lead = inverse(d.at(-1)!);
-  return { n: scalePoly(n, lead), d: scalePoly(d, lead) };
-}
-function sum(a: Fraction, b: Fraction): Fraction {
-  return reduce({
-    n: add(multiply(a.n, b.d), multiply(b.n, a.d)),
-    d: multiply(a.d, b.d),
-  });
-}
-function sameFraction(a: Fraction, b: Fraction) {
-  return isZero(add(multiply(a.n, b.d), scalePoly(multiply(b.n, a.d), [-1n, 1n])));
-}
-/** A rational function of one variable, or undefined. */
-function fractionOf(f: Formula, s: string): Fraction | undefined {
-  const S = new SparseRing([s], "lex");
-  function walk(v: Formula, depth: number): Fraction | undefined {
-    if (depth > 64) return;
-    if (typeof v === "number" || v === s || node(v, "Rational", 2)) {
-      const p = expand(S, v);
-      return p && { n: dense(p), d: [one] };
-    }
-    if (!Array.isArray(v)) return;
-    const [h, ...args] = v as unknown as readonly [string, ...Formula[]];
-    const parts = () => args.map((a) => walk(a, depth + 1));
-    if (h === "Add") {
-      const xs = parts();
-      return xs.every(Boolean)
-        ? xs.reduce((a, b) => sum(a!, b!))
-        : undefined;
-    }
-    if (h === "Subtract" && args.length === 2) {
-      const [a, b] = parts();
-      return a && b ? sum(a, { n: scalePoly(b.n, [-1n, 1n]), d: b.d }) : undefined;
-    }
-    if (h === "Negate" && args.length === 1) {
-      const [a] = parts();
-      return a && { n: scalePoly(a.n, [-1n, 1n]), d: a.d };
-    }
-    if (h === "Multiply") {
-      const xs = parts();
-      if (!xs.every(Boolean)) return;
-      return xs.reduce((a, b) =>
-        reduce({ n: multiply(a!.n, b!.n), d: multiply(a!.d, b!.d) }),
-      );
-    }
-    if (h === "Divide" && args.length === 2) {
-      const [a, b] = parts();
-      if (!a || !b || isZero(b.n)) return;
-      return reduce({ n: multiply(a.n, b.d), d: multiply(a.d, b.n) });
-    }
-    if (h === "Power" && args.length === 2) {
-      const k = args[1];
-      if (typeof k !== "number" || !Number.isInteger(k) || Math.abs(k) > 24)
-        return;
-      const [a] = [walk(args[0], depth + 1)];
-      if (!a || (k < 0 && isZero(a.n))) return;
-      const n = power(a.n, Math.abs(k)),
-        d = power(a.d, Math.abs(k));
-      return reduce(k >= 0 ? { n, d } : { n: d, d: n });
-    }
-  }
-  try {
-    return walk(f, 0);
-  } catch (error) {
-    if (error instanceof RangeError) return;
-    throw error;
-  }
-}
-
-// --- Proposer: factor the denominator and solve for the coefficients --------
-
-type Factor =
-  | { kind: "linear"; a: Rational; m: number }
-  | { kind: "quadratic"; alpha: Rational; delta: Rational; m: number };
-
-function squarefree(p: Polynomial) {
-  // Yun's algorithm over Q: p = ∏ q_i^i.
-  const derivative = (f: Polynomial) =>
-    f.length < 2
-      ? ([zero] as Polynomial)
-      : f.slice(1).map((c, i) => times(c, [BigInt(i + 1), 1n]));
-  const out: { q: Polynomial; m: number }[] = [];
-  let a = gcdPoly(p, derivative(p));
-  let b = quotientRemainder(p, a).quotient;
-  let c = quotientRemainder(derivative(p), a).quotient;
-  let d = add(c, scalePoly(derivative(b), [-1n, 1n]));
-  for (let i = 1; degree(b) > 0 && i <= maximumDegree; i++) {
-    a = gcdPoly(b, d);
-    if (degree(a) > 0) out.push({ q: monic(a), m: i });
-    b = quotientRemainder(b, a).quotient;
-    c = quotientRemainder(d, a).quotient;
-    d = add(c, scalePoly(derivative(b), [-1n, 1n]));
-  }
-  return out;
-}
-function approximate(x: number): Rational | undefined {
-  // Continued fraction with bounded denominators.
-  if (!Number.isFinite(x)) return;
-  let h0 = 1n,
-    h1 = 0n,
-    k0 = 0n,
-    k1 = 1n,
-    v = x;
-  for (let i = 0; i < 40; i++) {
-    const a = Math.floor(v);
-    if (Math.abs(a) > 1e12) return;
-    const A = BigInt(a);
-    [h0, h1] = [A * h0 + h1, h0];
-    [k0, k1] = [A * k0 + k1, k0];
-    if (k0 > 1_000_000n) return;
-    if (Math.abs(Number(h0) / Number(k0) - x) < 1e-9 * Math.max(1, Math.abs(x)))
-      return rational(h0, k0);
-    const f = v - a;
-    if (f < 1e-15) return rational(h0, k0);
-    v = 1 / f;
-  }
-}
-function numericRoots(p: Polynomial): [number, number][] {
-  // Durand–Kerner on the monic double-precision polynomial.
-  const c = monic(p).map(([n, d]) => Number(n) / Number(d));
-  const n = c.length - 1;
-  let z: [number, number][] = Array.from({ length: n }, (_, k) => {
-    const r = 0.4 + 0.9 * k,
-      t = 0.7 + (2 * Math.PI * k) / n;
-    return [r * Math.cos(t), r * Math.sin(t)];
-  });
-  const mul = (a: [number, number], b: [number, number]): [number, number] => [
-    a[0] * b[0] - a[1] * b[1],
-    a[0] * b[1] + a[1] * b[0],
-  ];
-  const div = (a: [number, number], b: [number, number]): [number, number] => {
-    const m = b[0] * b[0] + b[1] * b[1];
-    return [(a[0] * b[0] + a[1] * b[1]) / m, (a[1] * b[0] - a[0] * b[1]) / m];
-  };
-  for (let it = 0; it < 500; it++) {
-    let moved = 0;
-    z = z.map((zi, i) => {
-      let v: [number, number] = [1, 0];
-      for (let k = n - 1; k >= 0; k--) v = [mul(v, zi)[0] + c[k], mul(v, zi)[1]];
-      let q: [number, number] = [1, 0];
-      z.forEach((zj, j) => {
-        if (j !== i) q = mul(q, [zi[0] - zj[0], zi[1] - zj[1]]);
-      });
-      const step = div(v, q);
-      moved = Math.max(moved, Math.hypot(step[0], step[1]));
-      return [zi[0] - step[0], zi[1] - step[1]];
-    });
-    if (moved < 1e-14) break;
-  }
-  return z;
-}
-function divides(d: Polynomial, p: Polynomial) {
-  const { quotient, remainder } = quotientRemainder(p, d);
-  return isZero(remainder) ? quotient : undefined;
-}
-/** Split a squarefree monic polynomial into rational linear and quadratic factors. */
-function splitSquarefree(q: Polynomial) {
-  const found: Polynomial[] = [];
-  let rest = q;
-  const roots = numericRoots(q);
-  const used = new Set<number>();
-  const tryFactor = (f: Polynomial | undefined, ids: number[]) => {
-    if (!f || ids.some((i) => used.has(i))) return;
-    const quotient = divides(f, rest);
-    if (!quotient) return;
-    found.push(f);
-    rest = quotient;
-    ids.forEach((i) => used.add(i));
-  };
-  roots.forEach(([x, y], i) => {
-    if (Math.abs(y) > 1e-7 * Math.max(1, Math.abs(x))) return;
-    const r = approximate(x);
-    if (r) tryFactor([negative(r), one], [i]);
-  });
-  for (let i = 0; i < roots.length; i++)
-    for (let j = i + 1; j < roots.length; j++) {
-      if (used.has(i) || used.has(j)) continue;
-      const [a, b] = roots[i],
-        [c, d] = roots[j];
-      const sumRe = a + c,
-        sumIm = b + d,
-        prodRe = a * c - b * d,
-        prodIm = a * d + b * c;
-      if (Math.abs(sumIm) > 1e-7 || Math.abs(prodIm) > 1e-7) continue;
-      const p = approximate(-sumRe),
-        r = approximate(prodRe);
-      if (p && r) tryFactor([r, p, one], [i, j]);
-    }
-  return degree(rest) === 0 ? found : undefined;
-}
-function factorDenominator(d: Polynomial): Factor[] | undefined {
-  const factors: Factor[] = [];
-  for (const { q, m } of squarefree(monic(d))) {
-    const parts = splitSquarefree(q);
-    if (!parts) return;
-    for (const f of parts) {
-      if (f.length === 2) factors.push({ kind: "linear", a: negative(f[0]), m });
-      else {
-        // s² + p s + r = (s − α)² + δ with α = −p/2, δ = r − p²/4.
-        const alpha = times(f[1], [-1n, 2n]);
-        const delta = plus(f[0], negative(times(alpha, alpha)));
-        if (!delta[0]) return;
-        factors.push({ kind: "quadratic", alpha, delta, m });
-      }
-    }
-  }
-  return factors;
-}
-
-// Transforms of the modes, as exact rational functions of s.
-//   L{t^j e^(at)}                 = j!/(s−a)^(j+1)
-//   L{t^j e^(αt) C(ωt)}           = j! E_{j+1}(z)/(z²+δ)^(j+1)
-//   L{t^j e^(αt) S(ωt)/ω}         = j! O_{j+1}(z)/(z²+δ)^(j+1)
-// with z = s−α, ω² = |δ|, C,S = cos,sin when δ>0 and cosh,sinh when δ<0,
-// E_n = Σ_{m even} C(n,m) z^(n−m) (−δ)^(m/2), O_n = Σ_{m odd} C(n,m) z^(n−m) (−δ)^((m−1)/2).
 function shifted(alpha: Rational): Polynomial {
   return [negative(alpha), one];
 }
-function rationalPower(c: Rational, k: number): Rational {
-  let r: Rational = one;
-  for (let i = 0; i < k; i++) r = times(r, c);
-  return r;
-}
+
 function exponentialMode(a: Rational, j: number): Fraction {
   return {
     n: [[factorial(j), 1n]],
     d: power(shifted(a), j + 1),
   };
 }
+
 function oscillatoryMode(
   alpha: Rational,
   delta: Rational,
@@ -345,28 +100,11 @@ function oscillatoryMode(
 type Mode =
   | { kind: "exp"; a: Rational; j: number }
   | { kind: "osc"; alpha: Rational; delta: Rational; j: number; odd: boolean };
+
 function modeTransform(m: Mode): Fraction {
   return m.kind === "exp"
     ? exponentialMode(m.a, m.j)
     : oscillatoryMode(m.alpha, m.delta, m.j, m.odd);
-}
-
-function solve(matrix: Rational[][], rhs: Rational[]): Rational[] | undefined {
-  const n = rhs.length;
-  const a = matrix.map((row, i) => [...row, rhs[i]]);
-  for (let col = 0; col < n; col++) {
-    const pivot = a.findIndex((row, i) => i >= col && row[col][0] !== 0n);
-    if (pivot < 0) return;
-    [a[col], a[pivot]] = [a[pivot], a[col]];
-    const inv = inverse(a[col][col]);
-    a[col] = a[col].map((x) => times(x, inv));
-    for (let i = 0; i < n; i++) {
-      if (i === col || !a[i][col][0]) continue;
-      const f = a[i][col];
-      a[i] = a[i].map((x, k) => plus(x, negative(times(f, a[col][k]))));
-    }
-  }
-  return a.map((row) => row[n]);
 }
 
 function proposeModes(F: Fraction, factors: Factor[]) {
@@ -398,18 +136,6 @@ function proposeModes(F: Fraction, factors: Factor[]) {
   return c && modes.map((m, i) => ({ mode: m, c: c[i] })).filter((x) => x.c[0]);
 }
 
-// --- Formulas ----------------------------------------------------------------
-
-function sqrtOf(e: Rational): { rational?: Rational; formula: Formula } | undefined {
-  const r = rationalSquareRoot(e);
-  if (r) return { rational: r, formula: literal(r)! };
-  const l = literal(e);
-  return l === undefined ? undefined : { formula: ["Sqrt", l] };
-}
-const product = (factors: Formula[]): Formula => {
-  const fs = factors.filter((f) => f !== 1);
-  return fs.length === 0 ? 1 : fs.length === 1 ? fs[0] : ["Multiply", ...fs];
-};
 function modeFormula(
   { mode, c }: { mode: Mode; c: Rational },
   t: string,
@@ -439,36 +165,17 @@ function modeFormula(
     const k = literal(times(c, inverse(omega.rational)));
     return k === undefined ? undefined : product([k, tj, growth, wave]);
   }
-  const k = literal(times(c, inverse(e)));
-  return k === undefined
-    ? undefined
-    : product([k, omega.formula, tj, growth, wave]);
+  const k = overSqrt(c, e);
+  return k === undefined ? undefined : product([k, tj, growth, wave]);
 }
 
-// --- Checker: transform a submitted causal combination back ------------------
-
-function constantOf(v: Formula): Rational | undefined {
-  if (typeof v === "number")
-    return Number.isSafeInteger(v) ? [BigInt(v), 1n] : undefined;
-  if (node(v, "Negate", 1)) {
-    const a = constantOf(v[1]);
-    return a && negative(a);
-  }
-  if (node(v, "Divide", 2) || node(v, "Rational", 2)) {
-    const a = constantOf(v[1]),
-      b = constantOf(v[2]);
-    return a && b && b[0] ? times(a, inverse(b)) : undefined;
-  }
-}
 function linearRate(v: Formula, t: string): Rational | undefined {
   const T = new SparseRing([t], "lex");
   const p = expand(T, v);
   if (!p || p.terms.some(([[e]]) => e !== 1)) return;
   return p.terms[0]?.[1] ?? zero;
 }
-function factorsOf(v: Formula): Formula[] {
-  return node(v, "Multiply") ? v.slice(1).flatMap((f) => factorsOf(f as Formula)) : [v];
-}
+
 type Parsed = {
   c: Rational;
   roots: Rational[]; // radicands of √ factors in the coefficient
@@ -476,6 +183,7 @@ type Parsed = {
   a: Rational;
   wave?: { head: string; square: Rational; rootOf?: Rational; scale: Rational };
 };
+
 function parseFrequency(arg: Formula, t: string) {
   // ω t with ω = q, q·√e or √e.
   const factors = factorsOf(arg);
@@ -497,6 +205,7 @@ function parseFrequency(arg: Formula, t: string) {
   const square = root ? times(times(q, q), root) : times(q, q);
   return { square, rootOf: root, scale: q };
 }
+
 function parseTerm(term: Formula, t: string): Parsed | undefined {
   const out: Parsed = { c: one, roots: [], j: 0, a: zero };
   const factors = factorsOf(term);
@@ -528,22 +237,7 @@ function parseTerm(term: Formula, t: string): Parsed | undefined {
   }
   return out;
 }
-function terms(body: Formula): Formula[] | undefined {
-  if (node(body, "Add")) {
-    const out: Formula[] = [];
-    for (const b of body.slice(1)) {
-      const x = terms(b as Formula);
-      if (!x) return;
-      out.push(...x);
-    }
-    return out;
-  }
-  if (node(body, "Subtract", 2)) {
-    const [a, b] = [terms(body[1]), terms(body[2])];
-    return a && b ? [...a, ...b.map((x): Formula => ["Negate", x])] : undefined;
-  }
-  return [body];
-}
+
 function termTransform(term: Formula, t: string): Fraction | undefined {
   let sign: Rational = one;
   while (node(term, "Negate", 1)) {
@@ -580,6 +274,7 @@ function termTransform(term: Formula, t: string): Fraction | undefined {
   const f = oscillatoryMode(p.a, delta, p.j, odd);
   return { n: scalePoly(f.n, times(c, s)), d: f.d };
 }
+
 function branch(v: unknown, t: string): Formula | undefined {
   if (
     !node(v, "Which", 4) ||
@@ -781,6 +476,8 @@ export function rationalInverseLaplace(source: Record<string, unknown>) {
                 derivation: "⟨δ^(k)_0, φ⟩ = (−1)^k φ^(k)(0) with φ(t) = e^(−st)",
                 heads: "provisional OpenSymbolicRules distributions profile: [\"Dirac\", k, a]",
                 osrRule: null,
+                osrDocument:
+                  "OpenSymbolicRules Specification e7abe3d, docs/distributions-profile.md (draft, rules unproved)",
                 terms: masses,
               },
             }

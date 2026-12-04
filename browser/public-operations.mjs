@@ -18,6 +18,7 @@ export const publicCommands = {
   PartialFraction: ["real", "complex"],
   GroebnerBasis: ["real", "complex"],
   ZTransform: ["integer", "complex"],
+  InverseZTransform: ["integer", "complex"],
   LaplaceTransform: ["real", "complex"],
   InverseLaplaceTransform: ["real", "complex"],
   Solve: ["real"],

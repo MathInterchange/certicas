@@ -174,6 +174,28 @@ test("compute exposes the checked transforms, series, solving and algebra method
     ]),
     { j: "Z", w: "C" },
   );
+  // General Z-transforms, both directions.
+  assert.deepEqual(
+    await proven(
+      await ask({ n: "Z", z: "C" }, "has_unilateral_z_transform", [
+        "InverseZTransform",
+        ["Divide", "z", ["Add", ["Power", "z", 2], 1]],
+        "z",
+        "n",
+      ]),
+      { n: "Z", z: "C" },
+    ),
+    ["Sin", ["Multiply", "n", ["Divide", 1, 2], "Pi"]],
+  );
+  await proven(
+    await ask({ n: "Z", z: "C" }, "has_unilateral_z_transform", [
+      "ZTransform",
+      ["Add", ["Power", 2, "n"], ["KroneckerDelta", "n", 1]],
+      "n",
+      "z",
+    ]),
+    { n: "Z", z: "C" },
+  );
   // Taylor jets, partial fractions and Groebner bases are checked on C.
   await proven(
     await ask({ x: "R" }, "taylor_expansion", [
