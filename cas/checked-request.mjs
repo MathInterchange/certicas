@@ -1,6 +1,10 @@
 import { classifyPde } from "./pde-classification.ts";
 import { diophantineLine } from "./diophantine-line.ts";
 import { polynomialZTransform, elementaryTaylor } from "./series-transforms.ts";
+import {
+  rationalZTransform,
+  rationalInverseZTransform,
+} from "./rational-ztransform.ts";
 import { cyclicCount } from "./cyclic-count.ts";
 import { nilpotentDae } from "./nilpotent-dae.ts";
 import { nearInteger } from "./near-integer.ts";
@@ -110,7 +114,10 @@ export function checkedRequest(input) {
     study = elementaryTaylor(source);
     relation = "taylor_expansion";
   } else if (source.command?.[0] === "ZTransform") {
-    study = polynomialZTransform(source);
+    study = polynomialZTransform(source) ?? rationalZTransform(source);
+    relation = "has_unilateral_z_transform";
+  } else if (source.command?.[0] === "InverseZTransform") {
+    study = rationalInverseZTransform(source);
     relation = "has_unilateral_z_transform";
   } else if (source.command?.[0] === "GroebnerBasis") {
     study = basisRequest(source);

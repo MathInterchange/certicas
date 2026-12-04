@@ -14,7 +14,12 @@ const widening = {
   PartialFraction: { real: ["complex"] },
   GroebnerBasis: { real: ["complex"] },
 };
-const transforms = ["LaplaceTransform", "InverseLaplaceTransform", "ZTransform"];
+const transforms = [
+  "LaplaceTransform",
+  "InverseLaplaceTransform",
+  "ZTransform",
+  "InverseZTransform",
+];
 
 function symbols(f, out = new Set()) {
   if (typeof f === "string") out.add(f);
