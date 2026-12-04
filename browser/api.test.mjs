@@ -134,6 +134,25 @@ test("compute exposes the checked transforms, series, solving and algebra method
     )[0],
     "Which",
   );
+  // A general rational function: repeated real and quadratic poles.
+  const general = await proven(
+    await ask({ t: "R", s: "C" }, "has_unilateral_laplace_transform", [
+      "InverseLaplaceTransform",
+      [
+        "Divide",
+        ["Add", "s", 3],
+        [
+          "Multiply",
+          ["Power", ["Add", "s", 1], 2],
+          ["Add", ["Power", "s", 2], 4],
+        ],
+      ],
+      "s",
+      "t",
+    ]),
+    { t: "R", s: "C" },
+  );
+  assert.equal(general[0], "Which");
   await proven(
     await ask({ j: "Z", w: "C" }, "has_unilateral_z_transform", [
       "ZTransform",

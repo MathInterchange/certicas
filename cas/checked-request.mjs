@@ -28,6 +28,7 @@ import { checkedLimit } from "./limits.ts";
 import { specialValues } from "./special-values.ts";
 import { analyticSeries } from "./analytic-series.ts";
 import { inverseLaplace } from "./inverse-laplace.ts";
+import { rationalInverseLaplace } from "./rational-laplace.ts";
 import { forwardLaplace } from "./laplace.ts";
 import { exactSeries } from "./exact-series.ts";
 import { restOscillator } from "./rest-oscillator.ts";
@@ -81,7 +82,7 @@ export function checkedRequest(input) {
     source.command?.[0] === "InverseLaplaceTransform" ||
     source.recipe?.kind === "inverse_laplace"
   ) {
-    study = inverseLaplace(source);
+    study = inverseLaplace(source) ?? rationalInverseLaplace(source);
     relation = "has_unilateral_laplace_transform";
   } else if (
     ["smith_normal_form", "jordan_form"].includes(source.recipe?.kind)
