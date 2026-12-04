@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Inverse Laplace transforms of improper rational functions: the polynomial part becomes Dirac distributions δ^(k) at 0, written `["Dirac", k, 0]` (provisional OpenSymbolicRules profile names), next to the causal regular part. With the lower limit 0⁻, each δ^(k) transforms to s^k; the trace records this convention and, until OpenSymbolicRules publishes its distribution rules, cites no OSR rule for that part.
+
 - General inverse unilateral Laplace transform of strictly proper rational functions whose denominator splits over ℚ into linear and quadratic factors, with any multiplicity up to degree 12. The result combines t^j e^(at) with cos, sin, cosh and sinh modes, including irrational frequencies such as √2. The checker transforms every submitted mode back and compares the sum with the input exactly; the trace states the half-plane of absolute convergence.
 
 - The public `evaluate` API exposes existing checked methods through `compute`: forward and inverse unilateral Laplace transforms, unilateral Z-transforms of polynomial sequences, Taylor jets, partial fractions, reduced Groebner bases over ℚ, real equation solving and real limits. Requests may declare complex variables (`"C"`) and ask for the matching relation (`taylor_expansion`, `has_unilateral_laplace_transform`, `has_unilateral_z_transform`, `complete_solution_set`, `reduced_groebner_basis_of_ideal`). [API](docs/cascad-integration.md)
