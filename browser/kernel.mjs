@@ -7,6 +7,7 @@ import { makeTrace } from "../cas/trace.ts";
 import { specialDerivative } from "../cas/special-derivative.ts";
 import { realMap } from "../prototypes/guided-integration/differentiation.ts";
 import { Unsupported } from "../prototypes/guided-integration/expressions.ts";
+import { dispatch } from "./operations.mjs";
 
 const mathExpression = (f) => ({
   latex: coverageDisplay(f),
@@ -22,7 +23,11 @@ export async function evaluate(request) {
     expression: mathExpression(p),
   }));
   const integers = names.filter((v) => domains[v] === "Z");
-  const { variables, dictionaries } = realContext(names, integers);
+  const { variables, dictionaries } = realContext(
+    names,
+    integers,
+    names.filter((v) => domains[v] === "C"),
+  );
   const command =
     operation === "differentiate" ? ["D", input, variable] : input;
   let supportingProof;
@@ -102,7 +107,12 @@ export async function evaluate(request) {
         names.map((v) => [v, domains[v] === "R" ? "real" : "integer"]),
       ),
     };
-    const study = realAlgebra(source) ?? numberTheory(source);
+    const direct =
+      relation === "defined_and_equal" &&
+      names.every((v) => domains[v] !== "C") &&
+      (realAlgebra(source) ?? numberTheory(source));
+    const study =
+      direct || dispatch(input, domains, declared, relation) || undefined;
     if (!study)
       throw new Unsupported("No checked method applies on this domain");
     if (study.propose) {
@@ -111,9 +121,27 @@ export async function evaluate(request) {
       raw = proposed.raw;
     } else result = study.value;
     verdict = study.assess(result);
-    method = ["FactorInteger", "IsPrime"].includes(input[0])
-      ? "exact integer arithmetic and primality verification"
-      : "exact polynomial comparison on the original real domain";
+    if (direct)
+      method = ["FactorInteger", "IsPrime"].includes(input[0])
+        ? "exact integer arithmetic and primality verification"
+        : "exact polynomial comparison on the original real domain";
+    else {
+      if (study.relation !== relation)
+        throw new Unsupported("The method checks a different relation");
+      method = study.method ?? "independent exact calculation";
+      // The method numbers the supplied premises premise-1, premise-2, …
+      required = (verdict.used ?? []).map((id) => {
+        const i = /^premise-([1-9][0-9]*)$/.exec(id)?.[1];
+        if (!i || !premises[i - 1]) throw Error("Unknown proof premise");
+        return { id, expression: premises[i - 1].expression };
+      });
+      // Record the domain on which the method checked each variable.
+      const sets = { real: "R", integer: "Z", complex: "C" };
+      for (const v of variables) {
+        const set = sets[study.domains?.[v.name]];
+        if (set) v.membership.arguments[1].name = set;
+      }
+    }
   }
 
   // Transfer the result into the caller's context only when its required

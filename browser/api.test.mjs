@@ -81,6 +81,136 @@ test("missing and supplied premises bind different claims", async () => {
   );
 });
 
+test("compute exposes the checked transforms, series, solving and algebra methods", async () => {
+  const ask = (domains, relation, input, premises = []) =>
+    evaluate({
+      context: { domains, premises, settings: {} },
+      operation: "compute",
+      relation,
+      input,
+    });
+  const proven = async (reply, sets) => {
+    assert.equal(reply.error, undefined, reply.error?.message);
+    assert.equal(reply.trace.summary.status, "valid");
+    assert.equal(reply.trace.steps[0].assessment.status, "proven");
+    assert.deepEqual(
+      Object.fromEntries(
+        reply.trace.context.variables.map((v) => [
+          v.name,
+          v.membership.arguments[1].name,
+        ]),
+      ),
+      sets,
+    );
+    return reply.result;
+  };
+  const decay = ["Multiply", "t", ["Exp", ["Multiply", -2, "t"]]];
+  const laplace = ["LaplaceTransform", decay, "t", "s"];
+  const halfPlane = await proven(
+    await ask({ t: "R", s: "C" }, "defined_and_equal", laplace),
+    { t: "R", s: "C" },
+  );
+  assert.equal(halfPlane[0], "ConditionalExpression");
+  const restricted = await ask({ t: "R", s: "C" }, "defined_and_equal", laplace, [
+    ["GreaterEqual", ["Real", "s"], 0],
+  ]);
+  await proven(restricted, { t: "R", s: "C" });
+  assert.deepEqual(restricted.trace.summary.used, ["p1"]);
+  assert.equal(
+    (
+      await proven(
+        await ask(
+          { t: "R", s: "C" },
+          "has_unilateral_laplace_transform",
+          [
+            "InverseLaplaceTransform",
+            ["Divide", 1, ["Power", ["Add", ["Power", "s", 2], 1], 2]],
+            "s",
+            "t",
+          ],
+        ),
+        { t: "R", s: "C" },
+      )
+    )[0],
+    "Which",
+  );
+  await proven(
+    await ask({ j: "Z", w: "C" }, "has_unilateral_z_transform", [
+      "ZTransform",
+      ["Power", "j", 2],
+      "j",
+      "w",
+    ]),
+    { j: "Z", w: "C" },
+  );
+  // Taylor jets, partial fractions and Groebner bases are checked on C.
+  await proven(
+    await ask({ x: "R" }, "taylor_expansion", [
+      "Series",
+      ["Exp", ["Multiply", -3, "x"]],
+      "x",
+      0,
+      4,
+    ]),
+    { x: "C" },
+  );
+  await proven(
+    await ask({ x: "R" }, "defined_and_equal", [
+      "PartialFraction",
+      ["Divide", "x", ["Subtract", ["Power", "x", 2], 1]],
+      "x",
+    ]),
+    { x: "C" },
+  );
+  assert.deepEqual(
+    await proven(
+      await ask({ x: "R", y: "R" }, "reduced_groebner_basis_of_ideal", [
+        "GroebnerBasis",
+        [
+          "List",
+          ["Subtract", ["Add", ["Power", "x", 2], ["Power", "y", 2]], 2],
+          ["Subtract", "x", "y"],
+        ],
+        ["List", "x", "y"],
+      ]),
+      { x: "C", y: "C" },
+    ),
+    ["List", ["Add", "x", ["Multiply", -1, "y"]], ["Add", ["Power", "y", 2], -1]],
+  );
+  assert.deepEqual(
+    await proven(
+      await ask({ x: "R" }, "complete_solution_set", [
+        "Solve",
+        ["Equal", ["Multiply", "x", ["Exp", "x"]], 2],
+        "x",
+      ]),
+      { x: "R" },
+    ),
+    ["Set", ["LambertW", 2]],
+  );
+  const limit = ["Limit", ["Function", ["Divide", ["Sin", "x"], "x"], "x"], 0];
+  assert.equal(
+    await proven(await ask({ x: "R" }, "defined_and_equal", limit), {
+      x: "R",
+    }),
+    1,
+  );
+  // A method that does not check the declared kind is not used.
+  await expectError(ask({ x: "Z" }, "defined_and_equal", limit));
+  await expectError(ask({ x: "C" }, "defined_and_equal", limit));
+  // The requested relation is part of dispatch.
+  await expectError(
+    ask({ x: "R" }, "complete_solution_set", [
+      "Series",
+      ["Exp", "x"],
+      "x",
+      0,
+      3,
+    ]),
+  );
+  await expectError(ask({ x: "R" }, "taylor_expansion", ["constructor", "x"]));
+});
+
 async function expectError(promise) {
   const result = await promise;
   assert.ok(result.error?.code);

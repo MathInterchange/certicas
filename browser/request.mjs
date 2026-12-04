@@ -1,15 +1,17 @@
 import { Unsupported } from "../prototypes/guided-integration/expressions.ts";
+import { publicCommands, publicRelations } from "./public-operations.mjs";
 const argumentsByHead = new Map();
 for (const [arity, heads] of [
   [
     1,
-    "Negate Square Abs Sin Cos Tan Cot Sec Csc Sinh Cosh Tanh Coth Sech Csch Arcsin Arccos Arctan Arccot Arcsec Arccsc Arcsinh Arccosh Arctanh Arccoth Arcsech Arccsch Exp Ln Sqrt Erf Erfc Erfi FresnelC FresnelS ExpIntegralEi LogarithmicIntegral SinIntegral CosIntegral SinhIntegral CoshIntegral LambertW Re Im Expand Simplify IsPrime FactorInteger f g",
+    "Real Negate Square Abs Sin Cos Tan Cot Sec Csc Sinh Cosh Tanh Coth Sech Csch Arcsin Arccos Arctan Arccot Arcsec Arccsc Arcsinh Arccosh Arctanh Arccoth Arcsech Arccsch Exp Ln Sqrt Erf Erfc Erfi FresnelC FresnelS ExpIntegralEi LogarithmicIntegral SinIntegral CosIntegral SinhIntegral CoshIntegral LambertW Re Im Expand Simplify IsPrime FactorInteger f g",
   ],
   [
     2,
-    "Subtract Divide Rational Power Polygamma EllipticE EllipticF RootSum Function ExpIntegralE Gamma HurwitzZeta PolyLog FormalDerivativeAt Equal NotEqual Less Greater LessEqual GreaterEqual Element HolomorphicExpression",
+    "Subtract Divide Rational Power Polygamma EllipticE EllipticF RootSum Function ExpIntegralE Gamma HurwitzZeta PolyLog FormalDerivativeAt Equal NotEqual Less Greater LessEqual GreaterEqual Element HolomorphicExpression PartialFraction GroebnerBasis Solve Limit",
   ],
-  [3, "HypergeometricPFQ"],
+  [3, "HypergeometricPFQ LaplaceTransform InverseLaplaceTransform ZTransform"],
+  [4, "Series"],
 ])
   for (const head of heads.split(" ")) argumentsByHead.set(head, arity);
 const record = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
@@ -34,6 +36,8 @@ function expression(f, names, predicate = false) {
         "Pi",
         "ExponentialE",
         "ImaginaryUnit",
+        "PositiveInfinity",
+        "NegativeInfinity",
         ...(predicate ? ["Reals", "Integers", "True", "False"] : []),
       ].includes(f))
   )
@@ -93,11 +97,13 @@ export function validate(request) {
           "False",
           "Reals",
           "Integers",
+          "PositiveInfinity",
+          "NegativeInfinity",
         ].includes(v) &&
-        ["R", "Z"].includes(domains[v]),
+        ["R", "Z", "C"].includes(domains[v]),
     )
   )
-    throw TypeError("Expected named real or integer variables");
+    throw TypeError("Expected named real, integer or complex variables");
   if (
     operation === "integrate"
       ? variable !== "x" ||
@@ -109,7 +115,9 @@ export function validate(request) {
           relation !== "defined_and_equal"
         : operation !== "compute" ||
           variable !== undefined ||
-          relation !== "defined_and_equal"
+          !publicRelations.includes(relation) ||
+          (relation !== "defined_and_equal" &&
+            !(Array.isArray(input) && Object.hasOwn(publicCommands, input[0])))
   )
     throw new Unsupported("Unsupported operation, variable or relation");
   expression(input, names);

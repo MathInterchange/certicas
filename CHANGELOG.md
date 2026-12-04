@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- The public `evaluate` API exposes existing checked methods through `compute`: forward and inverse unilateral Laplace transforms, unilateral Z-transforms of polynomial sequences, Taylor jets, partial fractions, reduced Groebner bases over ℚ, real equation solving and real limits. Requests may declare complex variables (`"C"`) and ask for the matching relation (`taylor_expansion`, `has_unilateral_laplace_transform`, `has_unilateral_z_transform`, `complete_solution_set`, `reduced_groebner_basis_of_ideal`). [API](docs/cascad-integration.md)
+
 - Supplementary numerical and exact checks for every certified answer without a benchmark verdict, with domain and step-size diagnostics.
 - A replayable rational certificate for the 512-dimensional Eco11 quotient after eliminating the scale, a rational length-32 summand of Katsura10, and bounded block-merge and cyclic symmetry trials.
 - Final bounded Gröbner trials with a replayable rational CRT separator for G35, 130 independently checked target-order relations through degree four for G36, and a measured degree-seven continuation for G37. [Per-system results](benchmarks/README.md#final-disposition-of-the-seven-gröbner-systems)
