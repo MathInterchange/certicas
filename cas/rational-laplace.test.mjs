@@ -80,8 +80,40 @@ test("wrong coefficients, frequencies, modes or supports are not proven", () => 
   rejected(inputs["distinct real poles"], (v) => v[4].pop());
 });
 
-test("polynomial parts, irreducible cubics and other conventions are left to other methods", () => {
-  assert.equal(inverse(div(pow("s", 2), add(pow("s", 2), 1))), undefined);
+test("a polynomial part gives Dirac distributions at 0, checked by the transform s^k", () => {
+  const dirac = (k) => ["Dirac", k, 0];
+  for (const [F, masses] of [
+    [div(pow("s", 2), add(pow("s", 2), 1)), [dirac(0)]],
+    [
+      div(add(pow("s", 3), 1), add("s", 2)),
+      [mul(4, dirac(0)), mul(-2, dirac(1)), dirac(2)],
+    ],
+    [add(pow("s", 2), mul(3, "s")), [mul(3, dirac(1)), dirac(2)]],
+  ]) {
+    const study = inverse(F);
+    const verdict = study.assess(study.value);
+    assert.equal(verdict.status, "proven");
+    assert.equal(verdict.artifact.distributions.lowerLimit, "0-");
+    assert.equal(verdict.artifact.distributions.osrRule, null);
+    const value = study.value[0] === "Add" ? study.value.slice(1) : [study.value];
+    assert.deepEqual(value.slice(0, masses.length), masses);
+  }
+  const pure = inverse(add(pow("s", 2), mul(3, "s")));
+  assert.equal(pure.assess(pure.value).artifact.absoluteConvergence, "True");
+  // δ − sin t: wrong masses, points or orders are not proven.
+  const study = inverse(div(pow("s", 2), add(pow("s", 2), 1)));
+  const regular = study.value[2];
+  for (const wrong of [
+    regular,
+    ["Add", mul(2, dirac(0)), regular],
+    ["Add", ["Dirac", 0, 1], regular],
+    ["Add", dirac(1), regular],
+    ["Add", dirac(0), regular, regular],
+  ])
+    assert.notEqual(study.assess(wrong).status, "proven", JSON.stringify(wrong));
+});
+
+test("irreducible cubics and other conventions are left to other methods", () => {
   assert.equal(inverse(div(1, add(pow("s", 3), "s", 1))), undefined);
   assert.equal(
     rationalInverseLaplace({

@@ -1,5 +1,7 @@
-// Inverse unilateral Laplace transform of a strictly proper rational function
-// whose denominator splits over Q into linear and quadratic factors.
+// Inverse unilateral Laplace transform of a rational function whose
+// denominator splits over Q into linear and quadratic factors. A polynomial
+// part gives Dirac distributions δ^(k) at 0, written ["Dirac", k, 0] as in the
+// provisional OpenSymbolicRules distributions profile.
 //
 // The proposer locates the factors numerically, confirms each one by exact
 // division and solves an undetermined-coefficient system over Q. The checker
@@ -623,25 +625,46 @@ export function rationalInverseLaplace(source: Record<string, unknown>) {
   if (
     !fraction ||
     isZero(fraction.n) ||
-    degree(fraction.d) < 1 ||
-    degree(fraction.d) > maximumDegree
+    degree(fraction.d) > maximumDegree ||
+    degree(fraction.n) > maximumDegree + degree(fraction.d)
   )
     return;
   const F: Fraction = fraction;
-  if (degree(F.n) >= degree(F.d)) return; // a polynomial part needs Dirac masses
-  const factors = factorDenominator(F.d);
-  if (!factors) return;
-  const modes = proposeModes(F, factors);
-  if (!modes?.length) return;
-  const parts = modes.map((m) => modeFormula(m, t));
-  if (parts.some((p) => p === undefined)) return;
-  const body: Formula =
-    parts.length === 1 ? parts[0]! : ["Add", ...(parts as Formula[])];
-  const value: Formula = ["Which", ["Less", t, 0], 0, "True", body];
+  // F = q + r/D. The polynomial part q gives Σ q_k δ^(k)_0.
+  const { quotient, remainder } =
+    degree(F.d) === 0
+      ? { quotient: scalePoly(F.n, inverse(F.d[0])), remainder: [zero] as Polynomial }
+      : quotientRemainder(F.n, F.d);
+  const masses: Formula[] = [];
+  for (const [k, c] of quotient.entries()) {
+    if (!c[0]) continue;
+    const l = literal(c);
+    if (l === undefined) return;
+    masses.push(product([l, ["Dirac", k, 0]]));
+  }
+  let causalPart: Formula | undefined;
+  if (!isZero(remainder)) {
+    const proper: Fraction = { n: remainder, d: F.d };
+    const factors = factorDenominator(F.d);
+    if (!factors) return;
+    const modes = proposeModes(proper, factors);
+    if (!modes?.length) return;
+    const parts = modes.map((m) => modeFormula(m, t));
+    if (parts.some((p) => p === undefined)) return;
+    const body: Formula =
+      parts.length === 1 ? parts[0]! : ["Add", ...(parts as Formula[])];
+    causalPart = ["Which", ["Less", t, 0], 0, "True", body];
+  }
+  const pieces = [...masses, ...(causalPart ? [causalPart] : [])];
+  if (!pieces.length) return;
+  const value: Formula = pieces.length === 1 ? pieces[0] : ["Add", ...pieces];
   const domains = { [s]: "complex", [t]: "real" };
 
-  function assess(v: unknown): Verdict {
-    const b = branch(translate(v as Formula), t);
+  // Regular causal part: exact transform of every submitted mode.
+  function regular(v: Formula):
+    | { total: Fraction; bounds: Formula[]; modes: number }
+    | Verdict {
+    const b = branch(v, t);
     if (b === undefined) return open("causal_time_support");
     const list = terms(b);
     if (!list?.length || list.length > 64) return open("transformable_time_modes");
@@ -671,25 +694,98 @@ export function rationalInverseLaplace(source: Record<string, unknown>) {
       }
     }
     if (rationalBound) bounds.unshift(literal(rationalBound)!);
+    return { total, bounds, modes: list.length };
+  }
+
+  // A Dirac term c·δ^(k)_0, with c rational.
+  function mass(term: Formula): [number, Rational] | undefined {
+    let sign: Rational = one;
+    while (node(term, "Negate", 1)) {
+      sign = negative(sign);
+      term = term[1];
+    }
+    let c: Rational = sign,
+      k: number | undefined;
+    for (const f of factorsOf(term)) {
+      const q = constantOf(f);
+      if (q) c = times(c, q);
+      else if (
+        node(f, "Dirac", 2) &&
+        f[2] === 0 &&
+        typeof f[1] === "number" &&
+        Number.isInteger(f[1]) &&
+        f[1] >= 0 &&
+        f[1] <= 2 * maximumDegree &&
+        k === undefined
+      )
+        k = f[1];
+      else return;
+    }
+    return k === undefined ? undefined : [k, c];
+  }
+
+  function assess(v: unknown): Verdict {
+    const all = terms(translate(v as Formula));
+    if (!all?.length || all.length > 64) return open("transformable_time_modes");
+    let total: Fraction = { n: [zero], d: [one] };
+    let bounds: Formula[] = [],
+      modes = 0,
+      masses = 0,
+      causal = 0;
+    for (const term of all) {
+      const m = mass(term);
+      if (m) {
+        const [k, c] = m;
+        const monomial: Polynomial = [...Array(k).fill(zero), c];
+        total = sum(total, { n: monomial, d: [one] });
+        masses++;
+        continue;
+      }
+      if (++causal > 1) return open("causal_time_support");
+      const r = regular(term);
+      if ("status" in r) return r;
+      total = sum(total, r.total);
+      bounds = r.bounds;
+      modes = r.modes;
+    }
     if (!sameFraction(total, F))
       return open(
         "forward_transform_identity",
-        "The exact transform of the submitted modes differs from the requested rational function.",
+        "The exact transform of the submitted terms differs from the requested rational function.",
       );
     return {
       status: "proven",
       reason:
-        "Each submitted mode t^j e^(at), possibly times cos, sin, cosh or sinh of ωt, has an exact unilateral transform. Their sum, reduced over Q, equals the requested rational function on the half-plane where every mode converges absolutely. Lerch's theorem gives uniqueness almost everywhere among causal piecewise-continuous functions of exponential order.",
+        (masses
+          ? "Each Dirac term c·δ^(k) at 0 transforms to c·s^k: with the lower limit 0⁻, ⟨δ^(k)_0, e^(−st)⟩ = (−1)^k (d/dt)^k e^(−st) at t=0 = s^k. "
+          : "") +
+        (causal
+          ? "Each submitted mode t^j e^(at), possibly times cos, sin, cosh or sinh of ωt, has an exact unilateral transform. "
+          : "") +
+        "The sum, reduced over Q, equals the requested rational function" +
+        (causal
+          ? " on the half-plane where every mode converges absolutely. Lerch's theorem gives uniqueness almost everywhere among causal piecewise-continuous functions of exponential order."
+          : " for every s."),
       artifact: {
         convention: "unilateral",
         support: ["GreaterEqual", t, 0],
-        absoluteConvergence: [
-          "Greater",
-          ["Real", s],
-          bounds.length === 1 ? bounds[0] : ["Max", ...bounds],
-        ],
-        modes: list.length,
-        method: "exact transform of every submitted mode, compared over Q(s)",
+        absoluteConvergence: causal
+          ? ["Greater", ["Real", s], bounds.length === 1 ? bounds[0] : ["Max", ...bounds]]
+          : "True",
+        modes,
+        ...(masses
+          ? {
+              distributions: {
+                lowerLimit: "0-",
+                rule: "L{δ^(k)_0} = s^k",
+                derivation: "⟨δ^(k)_0, φ⟩ = (−1)^k φ^(k)(0) with φ(t) = e^(−st)",
+                heads: "provisional OpenSymbolicRules distributions profile: [\"Dirac\", k, a]",
+                osrRule: null,
+                terms: masses,
+              },
+            }
+          : {}),
+        method: "exact transform of every submitted term, compared over Q(s)",
       },
     };
   }

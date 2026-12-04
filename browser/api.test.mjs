@@ -153,6 +153,18 @@ test("compute exposes the checked transforms, series, solving and algebra method
     { t: "R", s: "C" },
   );
   assert.equal(general[0], "Which");
+  // An improper rational function: δ − sin t, with the distribution convention.
+  const improper = await ask({ t: "R", s: "C" }, "has_unilateral_laplace_transform", [
+    "InverseLaplaceTransform",
+    ["Divide", ["Power", "s", 2], ["Add", ["Power", "s", 2], 1]],
+    "s",
+    "t",
+  ]);
+  assert.deepEqual((await proven(improper, { t: "R", s: "C" }))[1], ["Dirac", 0, 0]);
+  assert.equal(
+    improper.trace.steps[0].assessment.evidence.artifact.distributions.lowerLimit,
+    "0-",
+  );
   await proven(
     await ask({ j: "Z", w: "C" }, "has_unilateral_z_transform", [
       "ZTransform",
