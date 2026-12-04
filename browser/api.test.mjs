@@ -174,6 +174,14 @@ test("compute exposes the checked transforms, series, solving and algebra method
     ]),
     { j: "Z", w: "C" },
   );
+  // A general forward Laplace transform with a Dirac term.
+  const forwardMixed = await ask({ t: "R", s: "C" }, "defined_and_equal", [
+    "LaplaceTransform",
+    ["Add", ["Dirac", 0, 0], ["Multiply", ["Power", "t", 2], ["Exp", ["Negate", "t"]]]],
+    "t",
+    "s",
+  ]);
+  assert.equal((await proven(forwardMixed, { t: "R", s: "C" }))[0], "ConditionalExpression");
   // General Z-transforms, both directions.
   assert.deepEqual(
     await proven(

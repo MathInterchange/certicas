@@ -32,6 +32,7 @@ import {
   divides,
   factorDenominator,
   factorsOf,
+  fractionFormula,
   fractionOf,
   inverse,
   isZero,
@@ -280,22 +281,6 @@ const region = (z: string, radius: Formula[]): Formula => [
 
 // --- Formulas ----------------------------------------------------------------
 
-function polynomialFormula(p: Polynomial, z: string): Formula | undefined {
-  const parts: Formula[] = [];
-  for (let e = p.length - 1; e >= 0; e--) {
-    if (!p[e][0]) continue;
-    const c = literal(p[e]);
-    if (c === undefined) return;
-    parts.push(product([c, e === 0 ? 1 : e === 1 ? z : ["Power", z, e]]));
-  }
-  return parts.length === 0 ? 0 : parts.length === 1 ? parts[0] : ["Add", ...parts];
-}
-function fractionFormula({ n, d }: Fraction, z: string): Formula | undefined {
-  const a = polynomialFormula(n, z),
-    b = polynomialFormula(d, z);
-  if (a === undefined || b === undefined) return;
-  return degree(d) === 0 && eq(d[0], one) ? a : ["Divide", a, b];
-}
 // θ with cos θ = (p/2)/ρ, written as a rational multiple of π when known.
 function angle(half: Rational, q: Rational): Formula | undefined {
   const rho = sqrtOf(q);
